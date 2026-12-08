@@ -1,6 +1,6 @@
 # Posventa y garantías — Alcance y diseño de V1
 
-Actualizado en la validación integrada de V1, 18 de noviembre de 2026. Se conserva el alcance V1. La base Account/Contact/Asset/Case, validaciones, seguridad por función y servicio único de evaluación explícita están implementados y desplegados en P04. Contrato en [DATA_MODEL](DATA_MODEL.md), permisos en [SECURITY](SECURITY.md), servicio en [GARANTIA](GARANTIA.md) y resultados en [STATUS](STATUS.md). El [ciclo](CICLO.md) coordina cola, asignación y cierre. La [consulta LWC](CONSULTA.md) y el [informe](INFORME.md) completan el alcance; [ACEPTACION-V1](ACEPTACION-V1.md) relaciona los doce criterios con sus evidencias.
+Actualizado en la validación integrada de V1, 18 de noviembre de 2026. Se conserva el alcance V1. La verificación histórica del 18/11/2026 acreditó la base Account/Contact/Asset/Case, las validaciones, la seguridad por función y el servicio único de evaluación explícita entonces desplegados. Contrato en [DATA_MODEL](DATA_MODEL.md), permisos en [SECURITY](SECURITY.md), servicio en [GARANTIA](GARANTIA.md) y resultados en [STATUS](STATUS.md). El [ciclo](CICLO.md) coordina cola, asignación y cierre. La [consulta LWC](CONSULTA.md) y el [informe](INFORME.md) completan el alcance; [ACEPTACION-V1](ACEPTACION-V1.md) relaciona los doce criterios con sus evidencias.
 
 ## Propósito y V1
 
@@ -55,7 +55,7 @@ Reglas de garantía: incoherencias se rechazan antes de evaluar; garantía incom
 
 La matriz de seguridad ordinaria está implementada y comprobada. El acceso a cola exige comprobación efectiva de membresía. Se utilizó un único usuario persistente con permisos secuenciales y dos agentes aislados en Apex, preservando al administrador. Los resultados y límites concretos se detallan en STATUS.
 
-El LWC implementado muestra producto/fechas actuales, evaluación registrada y hasta cinco casos P04 accesibles del mismo Asset, excluyendo actual, ordenados por CreatedDate DESC e Id DESC. Incluye carga, vacío, error/reintento, acceso restringido, Actualizar explícito y control de respuestas tardías. Contrato en [CONSULTA](CONSULTA.md).
+El LWC implementado muestra producto/fechas actuales, evaluación registrada y hasta cinco casos de posventa accesibles del mismo Asset, excluyendo actual, ordenados por CreatedDate DESC e Id DESC. Incluye carga, vacío, error/reintento, acceso restringido, Actualizar explícito y control de respuestas tardías. Contrato en [CONSULTA](CONSULTA.md).
 
 | Función | Acceso |
 | --- | --- |

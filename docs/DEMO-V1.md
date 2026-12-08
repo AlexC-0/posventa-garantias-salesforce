@@ -6,7 +6,7 @@ Guion para una muestra preparada y conocida. Los tiempos son orientativos; la pr
 
 ## Antes de comenzar
 
-Confirmar P04, identidad ordinaria y escenario Responsable con el usuario reutilizable; no crear otra cuenta. Preparar producto temporal y casos conocidos: Nuevo en cola, En curso evaluado, Pendiente de información sin evaluar y Cerrado excluido. Registrar IDs privados, originales y recuentos esperados. El administrador prepara fixtures; esa preparación no es actividad del usuario ordinario. Usar fechas de apertura conocidas y comprobar All Time; una incidencia antigua no acredita una fecha de creación antigua.
+Verificar la organización autorizada y el impacto en el entorno compartido. Confirmar la identidad ordinaria y el escenario Responsable con el usuario reutilizable; no crear otra cuenta. Preparar producto temporal y casos conocidos: Nuevo en cola, En curso evaluado, Pendiente de información sin evaluar y Cerrado excluido. Registrar IDs privados, originales y recuentos esperados. El administrador prepara fixtures; esa preparación no es actividad del usuario ordinario. Usar fechas de apertura conocidas y comprobar All Time; una incidencia antigua no acredita una fecha de creación antigua.
 
 Si se usa Login As, registrar su valor persistido tras recarga y restaurarlo después. Desactivar notificaciones en cambios de propietario. No mostrar barras de sesión, identificadores ni datos de usuarios al publicar capturas.
 

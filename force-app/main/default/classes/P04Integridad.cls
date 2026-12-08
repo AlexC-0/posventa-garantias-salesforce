@@ -1,4 +1,4 @@
-/** Integridad referencial P04. No evalúa cobertura ni implementa permisos de negocio. */
+/** Integridad referencial de posventa. No evalúa cobertura ni implementa permisos de negocio. */
 public without sharing class P04Integridad {
     public static final Id PRODUCTO = Schema.SObjectType.Asset.getRecordTypeInfosByDeveloperName()
         .get('P04_Producto').getRecordTypeId();

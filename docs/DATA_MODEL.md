@@ -8,25 +8,25 @@ La implementación de seguridad añade exclusivamente Account.P04_Posventa__c (C
 
 ## Ámbito y relaciones
 
-Account representa un cliente empresarial y Contact una persona de ese cliente. Se conservan sus campos y disposiciones estándar. Asset usa el tipo de registro P04_Producto (Producto de posventa) y Case P04_Posventa (Caso de posventa). Las reglas se limitan a esos tipos; un caso P04 debe referenciar un Asset P04. No se convierten registros de origen.
+Account representa un cliente empresarial y Contact una persona de ese cliente. Se conservan sus campos y disposiciones estándar. Asset usa el tipo de registro P04_Producto (Producto de posventa) y Case P04_Posventa (Caso de posventa). Las reglas se limitan a esos tipos; un Caso de posventa debe referenciar un Producto de posventa. No se convierten registros de origen.
 
-Account 1 → N Contact; Account 1 → N Asset; Account 1 → N Case. Asset.ContactId es opcional; Case.ContactId y AssetId son obligatorios para P04. No se exige que el contacto del caso sea el contacto opcional del producto, solo que ambos pertenezcan al cliente correcto.
+Account 1 → N Contact; Account 1 → N Asset; Account 1 → N Case. Asset.ContactId es opcional; Case.ContactId y AssetId son obligatorios en un Caso de posventa. No se exige que el contacto del caso sea el contacto opcional del producto, solo que ambos pertenezcan al cliente correcto.
 
-Tipos de registro delimitan funcionalidad, no constituyen seguridad por función. Los triggers impiden sacar un registro ya P04 de su tipo para eludir restricciones. Convertir un registro ajeno a P04 implica validarlo al guardar; no se convirtieron datos de origen.
+Tipos de registro delimitan funcionalidad, no constituyen seguridad por función. Los triggers impiden sacar un registro de posventa de su tipo para eludir restricciones. Convertir un registro ajeno a posventa implica validarlo al guardar; no se convirtieron datos de origen.
 
 ## Campos reutilizados y propios
 
 | Objeto | Nombre API | Tipo | Contrato |
 | --- | --- | --- | --- |
 | Account | Name | Texto estándar | Nombre de cliente obligatorio por plataforma |
-| Contact | LastName, FirstName, AccountId | Texto, relación | Apellidos requeridos por plataforma; cliente obligatorio cuando se usa en relaciones P04 |
+| Contact | LastName, FirstName, AccountId | Texto, relación | Apellidos requeridos por plataforma; cliente obligatorio cuando se usa en relaciones de posventa |
 | Asset | Name, SerialNumber | Texto estándar | Nombre/modelo requerido; serie opcional |
 | Asset | AccountId, ContactId | Relaciones estándar | Cliente requerido; contacto opcional del mismo cliente |
 | Asset | PurchaseDate | Date estándar | Compra opcional; si existe limita la fecha de incidencia |
 | Asset | P04_InicioGarantia__c, P04_FinGarantia__c | Date | Opcionales; con ambas fechas, fin >= inicio |
-| Case | AccountId, ContactId, AssetId | Relaciones estándar | Las tres requeridas y del mismo cliente; Asset de tipo P04 |
-| Case | Subject, Description | Texto estándar | Asunto requerido en P04; descripción opcional |
-| Case | Status, OwnerId, Origin | Campos estándar | Estado P04, propietario estándar y origen; se conserva su mecánica de plataforma |
+| Case | AccountId, ContactId, AssetId | Relaciones estándar | Las tres requeridas y del mismo cliente; Asset de tipo Producto de posventa |
+| Case | Subject, Description | Texto estándar | Asunto requerido en un Caso de posventa; descripción opcional |
+| Case | Status, OwnerId, Origin | Campos estándar | Estado de posventa, propietario estándar y origen; se conserva su mecánica de plataforma |
 | Case | P04_FechaIncidencia__c | Date | Requerida, <= día actual del usuario y >= compra conocida |
 | Case | P04_ResultadoGarantia__c | Picklist restringida | Vacío = sin evaluar; valores En_cobertura, Fuera_cobertura, Pendiente_datos, sin valor por defecto |
 | Case | P04_MotivoGarantia__c | Text(255) | Motivo calculado por P04Garantia; vacío hasta evaluar |
@@ -39,7 +39,7 @@ Etiquetas y ayudas propias en castellano. Los siete campos de evaluación son de
 
 ## Reglas de integridad
 
-Validaciones en servidor al guardar Asset/Case, también por API: campos obligatorios; coherencia de cliente/contacto/producto; intervalo de garantía; incidencia no futura ni anterior a compra; estados limitados a los cuatro valores P04. Cada comparación de fechas opcionales comprueba explícitamente null antes de comparar.
+Validaciones en servidor al guardar Asset/Case, también por API: campos obligatorios; coherencia de cliente/contacto/producto; intervalo de garantía; incidencia no futura ni anterior a compra; estados limitados a los cuatro estados de posventa. Cada comparación de fechas opcionales comprueba explícitamente null antes de comparar.
 
 Se usa TODAY() para fechas futuras y Date.today() en las pruebas: día del usuario ejecutor, sin convertir a DateTime ni usar el reloj del equipo. Las fechas no tienen zona horaria; el límite diario sí depende de la zona del usuario. Un mismo instante puede dar días distintos a usuarios de zonas distintas. [Referencia de TODAY](https://help.salesforce.com/s/articleView?id=platform.customize_functions_today.htm&language=en_US&type=5).
 

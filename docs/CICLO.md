@@ -29,7 +29,7 @@ Case sigue Private. Mientras pertenece a la cola, lo consultan sus miembros con 
 
 P04Ciclo comprueba la matriz en el trigger, también para SYSTEM_MODE y administración. Crear directamente en otro estado o saltar estados falla; guardar sin cambiar estado no es una transición.
 
-El cierre exige propietario individual activo con permiso P04 y membresía, tipo de resolución, explicación no vacía, evaluación con momento/resultado/motivo y coincidencia exacta de compra, inicio, fin e incidencia con las fechas evaluadas (incluidos null). Lee y bloquea el producto al comprobar la instantánea; no calcula cobertura. Si cambiaron fechas, hay que reevaluar explícitamente. Pendiente_datos solo admite Sin_actuacion explicado. No se imponen otras asociaciones entre cobertura y resolución.
+El cierre exige propietario individual activo con permiso de operación o gestión de posventa y membresía, tipo de resolución, explicación no vacía, evaluación con momento/resultado/motivo y coincidencia exacta de compra, inicio, fin e incidencia con las fechas evaluadas (incluidos null). Lee y bloquea el producto al comprobar la instantánea; no calcula cobertura. Si cambiaron fechas, hay que reevaluar explícitamente. Pendiente_datos solo admite Sin_actuacion explicado. No se imponen otras asociaciones entre cobertura y resolución.
 
 Un cerrado no admite cambios en Status, OwnerId, RecordTypeId, AccountId, ContactId, AssetId, Subject, Description, Origin, Priority, SuppliedEmail/Name/Phone/Company, Type, Reason, ParentId, IsEscalated, fecha de incidencia, tipo/explicación de resolución ni los siete campos de evaluación. El control se aplica también a administración. Un guardado idéntico se admite; los campos técnicos de auditoría de Salesforce no se bloquean. El borrado ordinario ya está prohibido; administración conserva el borrado explícito de temporales. El cambio posterior de garantía del producto no reescribe casos cerrados.
 
@@ -41,11 +41,11 @@ El servicio conserva lecturas USER_MODE, autorización por registro y su escritu
 
 En la ficha Case de esta organización, Evaluar garantía aparece en el publicador de Feed. Si está contraído, seleccionar la pestaña y pulsar **Create new...** para desplegar su pantalla; después **Evaluar y guardar**. Finish termina la acción. Es presentación estándar de Salesforce, sin componente propio.
 
-El cierre se ofrece con **Cerrar caso de posventa**, QuickAction estándar Update `Case.CloseCaseLightning_P04`. Propone Status=P04_Cerrado y recoge resolución/explicación; P04Ciclo vuelve a validarlo todo. El prefijo CloseCaseLightning permite la presentación específica de cierre en Lightning. Se evita modificar el ajuste general de soporte que oculta estados cerrados en la edición normal. La acción solo se añade al layout P04. Referencia: [acción estándar de cierre](https://help.salesforce.com/s/articleView?id=service.cases_set_up_lex_close_case.htm&language=en_US&type=5).
+El cierre se ofrece con **Cerrar caso de posventa**, QuickAction estándar Update `Case.CloseCaseLightning_P04`. Propone Status=P04_Cerrado y recoge resolución/explicación; P04Ciclo vuelve a validarlo todo. El prefijo CloseCaseLightning permite la presentación específica de cierre en Lightning. Se evita modificar el ajuste general de soporte que oculta estados cerrados en la edición normal. La acción solo se añade al layout de Caso de posventa. Referencia: [acción estándar de cierre](https://help.salesforce.com/s/articleView?id=service.cases_set_up_lex_close_case.htm&language=en_US&type=5).
 
 ## Demostración reproducible
 
-1. Confirmar organización dedicada y usuario reutilizable; aplicar escenario Agente con Set-SecurityScenario. Renovar sesión. No crear usuarios.
+1. Verificar la organización autorizada, su impacto compartido y el usuario reutilizable; aplicar escenario Agente con Set-SecurityScenario. Renovar sesión. No crear usuarios.
 2. Desde Posventa y garantías, crear un caso ficticio con asunto **Atasco de papel: prueba de ciclo (ficticio)**, cliente/contacto/producto originales relacionados, incidencia válida y Nuevo. Comprobar propietario Entrada de posventa.
 3. Tomarlo mediante la acción estándar de propietario o desde la vista de cola. Editar a En curso y comprobar que conserva propietario individual.
 4. Ejecutar Evaluar garantía y comprobar confirmación y siete campos persistidos. Pasar a Pendiente de información y volver a En curso si procede.

@@ -26,7 +26,7 @@ No cambiar destinos globales ni configuraciones de otras tareas. No imprimir ni 
 
 Datos ficticios y garantía simulada. Sin producción, compra de licencias, comunicaciones reales, dashboards ni integraciones externas. No instalar ni actualizar herramientas globales sin autorización expresa. Conservar Salesforce CLI, Salesforce Extension Pack y JDK 21 existentes; mantener Java 8 y configurar el JDK nuevo solo en este proyecto. La conexión existente de Playwright a Chrome se limita a Salesforce y no autoriza consultar otras pestañas.
 
-No crear más usuarios persistentes ni ampliar privilegios para hacer pasar pruebas. Dos licencias Salesforce ocupadas: conservar el administrador y reutilizar la cuenta ordinaria activa P04_Minimo, sin rol, conjuntos P04, grupos ni casos propios activos al finalizar. No habilitar Login Access Policies sin necesidad explícita; registrar el valor anterior, restaurarlo y comprobarlo tras recarga. Eliminar únicamente temporales identificados y restaurar permisos, membresías y ajustes.
+No crear más usuarios persistentes ni ampliar privilegios para hacer pasar pruebas. Dos licencias Salesforce ocupadas: conservar el administrador y reutilizar la cuenta ordinaria activa P04_Minimo, sin rol, conjuntos de permisos de posventa, grupos ni casos propios activos al finalizar. No habilitar Login Access Policies sin necesidad explícita; registrar el valor anterior, restaurarlo y comprobarlo tras recarga. Eliminar únicamente temporales identificados y restaurar permisos, membresías y ajustes.
 
 ## Contratos técnicos y verificación
 
@@ -37,6 +37,8 @@ No conceder ViewAllData, ModifyAllData ni View All/Modify All de objetos a usuar
 P04Garantia centraliza la evaluación explícita y P04EvaluarGarantiaAccion adapta IDs sin duplicar cálculo. Lecturas USER_MODE, acceso de edición y rol comprobados, escritura SYSTEM_MODE solo de siete campos mediante un contexto privado y predicado sin setter público. No exponer ni hacer TestVisible ese contexto. Lote atómico de hasta 200 solicitudes; duplicados deduplicados para DML, respuestas en el mismo orden. Cerrados rechazados, instantáneas conservadas al editar producto/incidencia y reevaluación solo explícita. La evaluación automática queda fuera. Conservar Flow, ciclo y cola según docs/CICLO.md y consulta de solo lectura según docs/CONSULTA.md.
 
 Distinguir inspección local, futura CI y pruebas con Salesforce. Jest no prueba permisos ni integración real. No añadir CI vacía, pruebas ficticias o cifras de cobertura sin ejecución. Registrar comandos, resultados reales, límites y pendientes técnicos en STATUS. Distinguir pruebas administrativas, Apex con usuarios aislados y UI ordinaria; la demostración administrativa de garantía no acredita UI/REST ordinarias. Ejecutar las cinco suites Apex secuencialmente para evitar bloqueos de fixtures compartidos. No repetir suites completas por cambios exclusivamente editoriales. Revisar enlaces, coherencia, exclusiones, secretos y espacios en blanco.
+
+Usar nombres funcionales en etiquetas, comentarios y datos ficticios de las suites, incluidos alias y permisos creados solo para pruebas. Revisar conjuntamente productores, SOQL, mapas, patrones y aserciones; conservar unicidad, escenarios, orden y cantidades de los lotes. Mantener las identidades API y los literales de compatibilidad que reconocen muestras persistidas antiguas. El parser local comprueba sintaxis Apex, no tipos, permisos ni ejecución en Salesforce.
 
 ## Git y entregas
 

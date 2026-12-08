@@ -37,7 +37,7 @@ List<P04Garantia.Resultado> respuestas =
     P04Garantia.evaluar(new List<String>{String.valueOf(casoId)});
 ```
 
-Invocable, acción «Evaluar garantía P04»:
+Invocable, acción **Evaluar garantía** (`P04EvaluarGarantiaAccion.ejecutar`):
 
 ```apex
 P04EvaluarGarantiaAccion.Solicitud solicitud =
@@ -52,7 +52,7 @@ El llamante aporta únicamente identificadores. No puede suministrar cobertura, 
 
 La respuesta de cada posición contiene correcto, codigo, mensaje y cobertura. Esta última solo se devuelve cuando el lote se guardó. El número y orden coinciden con las solicitudes, también en errores y duplicados. Lista null/vacía devuelve lista vacía. Más de 200 solicitudes devuelve LIMITE_LOTE para cada una sin consultar ni escribir.
 
-Las cadenas se recortan y convierten a Id; una vacía, null, mal formada o de otro objeto es ENTRADA_INVALIDA. Los IDs de Case se normalizan y deduplican: se consultan/calculan/actualizan una sola vez, manteniendo las respuestas de las posiciones repetidas. Un ID bien formado pero inexistente, no visible o fuera de P04 recibe el mismo NO_AUTORIZADO que otro caso no permitido.
+Las cadenas se recortan y convierten a Id; una vacía, null, mal formada o de otro objeto es ENTRADA_INVALIDA. Los IDs de Case se normalizan y deduplican: se consultan/calculan/actualizan una sola vez, manteniendo las respuestas de las posiciones repetidas. Un ID bien formado pero inexistente, no visible o fuera del ámbito de posventa recibe el mismo NO_AUTORIZADO que otro caso no permitido.
 
 ## Lotes atómicos y errores
 
@@ -75,7 +75,7 @@ No hay consultas ni DML por registro. El servicio bloquea los casos y productos 
 
 ## Seguridad y escritura privilegiada
 
-La entrada comprueba permisos personalizados P04_Usar/P04_Gestionar o P04_Administrar y CRUD de edición de Case. El agente solo evalúa sus casos; el responsable evalúa casos P04 editables de su equipo. El administrador conserva su vía explícita para preparación/demostración, sin usarla como prueba de permisos ordinarios.
+La entrada comprueba permisos personalizados P04_Usar/P04_Gestionar o P04_Administrar y CRUD de edición de Case. El agente solo evalúa sus casos; el responsable evalúa casos de posventa editables de su equipo. El administrador conserva su vía explícita para preparación/demostración, sin usarla como prueba de permisos ordinarios.
 
 Todas las lecturas de negocio usan WITH USER_MODE, incluidos clientes, contactos, productos y sus campos. UserRecordAccess comprueba HasEditAccess para el usuario actual; se combina con la lectura USER_MODE porque ese indicador por sí solo no aplica todas las restricciones. Un responsable con solo lectura tampoco puede evaluar. Si falta acceso a datos necesarios, se rechaza sin exponerlos.
 
@@ -87,9 +87,11 @@ Los conjuntos P04_Agente/P04_Responsable/P04_DemoAdmin solo añaden acceso a las
 
 ## Demostración y comprobaciones
 
+Los comandos siguientes requieren un encargo remoto específico y la verificación de identidad e impacto en la org compartida. No se ejecutan durante el mantenimiento local. La etiqueta invocable nueva está pendiente de comprobación en la interfaz real; no cambia la firma ni la referencia que utiliza el Flow.
+
 ```powershell
-./scripts/Demo-Garantia.ps1 -ExpectedOrgId '<identificador privado P04 verificado>'
-./scripts/Test-Garantia.ps1 -ExpectedOrgId '<identificador privado P04 verificado>'
+./scripts/Demo-Garantia.ps1 -ExpectedOrgId '<ID privado de organización verificado>'
+./scripts/Test-Garantia.ps1 -ExpectedOrgId '<ID privado de organización verificado>'
 ```
 
 Demo-Garantia verifica organización y permiso administrativo. Crea un producto y un caso temporales relacionados con un cliente/contacto de muestra; evalúa dentro de cobertura, corrige el producto, comprueba conservación histórica, reevalúa explícitamente mediante el adaptador y rechaza reevaluación tras cerrar. Un savepoint revierte exclusivamente las operaciones de la demo, también si falla. Se comprueba que ambos registros ya no existen. No modifica productos/casos originales ni envía notificaciones.

@@ -1,4 +1,4 @@
-/** Autorización de escritura P04. No es un servicio de consulta ni evalúa garantías. */
+/** Autorización de escritura de posventa. No es un servicio de consulta ni evalúa garantías. */
 public without sharing class P04Autorizacion {
     private static final String DENEGADO = 'Operación no autorizada.';
     private static final List<String> EVALUACION = new List<String>{

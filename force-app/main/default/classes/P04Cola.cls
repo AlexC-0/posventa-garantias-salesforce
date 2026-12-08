@@ -8,7 +8,7 @@ public without sharing class P04Cola {
         }
         return identificador;
     }
-    /** Contrato reproducible: usuarios directos o los dos grupos públicos P04, sin roles ni grupos anidados. */
+    /** Contrato reproducible: usuarios directos o los dos grupos públicos de posventa, sin roles ni grupos anidados. */
     public static Set<Id> miembros(Set<Id> candidatos){
         Set<Id> result=new Set<Id>(),grupos=new Set<Id>();
         if(candidatos.isEmpty()||idCola()==null)return result;

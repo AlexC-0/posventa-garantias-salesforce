@@ -4,7 +4,7 @@ Aplicación interna para registrar incidencias de productos, repartir el trabajo
 
 ## V1 implementada
 
-- Clientes, contactos, productos y casos sobre Account, Contact, Asset y Case, con relaciones y validaciones propias de P04.
+- Clientes, contactos, productos y casos sobre Account, Contact, Asset y Case, con relaciones y validaciones de posventa.
 - Entrada de casos a una cola, toma y asignación autorizadas, seguimiento y cierre protegido también en servidor.
 - Evaluación explícita respecto a la incidencia. Guarda resultado, motivo y fechas utilizadas; corregir el producto no recalcula el histórico.
 - LWC de consulta: producto actual, evaluación registrada y hasta cinco casos relacionados accesibles. **Actualizar** recupera datos después de evaluar o editar; no calcula ni escribe.

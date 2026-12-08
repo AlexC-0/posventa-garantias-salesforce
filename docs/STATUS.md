@@ -1,5 +1,25 @@
 # Estado de V1 y evidencias de verificación
 
+## Etiqueta invocable y datos de las suites — 8 de diciembre de 2026
+
+Base local: `main`, HEAD `ef5183bf771f634a5227eb4ca3526e82d602f13b`, remoto `AlexC-0/posventa-garantias-salesforce`, árbol inicialmente limpio. Corrección exclusivamente local, sin conexión a la org compartida, despliegues, ejecución Apex remota, usuarios ni muestras persistidas. Sin staging, commit ni push.
+
+La etiqueta de `P04EvaluarGarantiaAccion.ejecutar` pasa a **Evaluar garantía**. Se conservan firma, tipos, entrada `casoId` y referencias `actionName`/`nameSegment` del Flow. README, guías e instrucciones usan nombres funcionales para casos, aplicación, permisos, tipos y comentarios. Se conservan identidades API y citas históricas de etiquetas o muestras necesarias para identificar la evidencia anterior.
+
+Las cinco suites usan datos ficticios por escenario: clientes/contactos/productos, usuarios, alias, asuntos y cuatro permisos temporales. Productores, mapas, SOQL, patrones LIKE y aserciones se actualizan conjuntamente. Se mantienen los escenarios de propiedad, compartición, membresía, FLS y revocación, la unicidad aleatoria de usuarios y las cantidades de los lotes. La numeración de casos relacionados expresa su orden de prueba: agente 8→4, responsable 9→5.
+
+Comprobaciones locales ejecutadas:
+
+- `python -X utf8 .local/editorial-completion/run-syntax.py`: parser Jorje instalado con Salesforce Apex 68.16.0, JDK 21.0.13 y versión de lenguaje 68.0. **22 archivos sin errores de sintaxis**: doce clases, cuatro triggers y seis scripts Apex. Un control deliberadamente mal formado se rechaza. Se invoca únicamente el parser local; no el servidor de lenguaje ni una org. No acredita resolución de tipos/campos, compilación remota, permisos ni ejecución de pruebas.
+- `python -X utf8 .local/editorial-completion/verify.py`: correspondencia estática de **68 usos de alias y 95 selectores de registros** con sus productores, incluidos nombres concatenados, mapas y condiciones de datos opcionales. Inventario conservado: **106 métodos de prueba** (20/20/25/28/13) y **194 llamadas a aserciones**. Se mantienen valores numéricos de controles/lotes, operaciones USER_MODE/SYSTEM_MODE, shares y llamadas runAs. Estas cifras son inspección de fuentes, no pruebas Apex ejecutadas.
+- **83 XML, cuatro JSON y 90 enlaces locales** válidos. Manifiestos, metadatos declarativos y scripts de muestras/limpieza idénticos a la base; conservación de nombres API de permisos, estados, campos y perfil. Referencia del Flow contrastada con el adaptador.
+- Búsqueda sin distinción de mayúsculas, también dentro de palabras, literales y concatenaciones. Se retiran los códigos de datos de prueba y prosa actual; se conservan nombres técnicos consumidos por Salesforce, claves/marcadores de compatibilidad y citas históricas. El inventario con contexto permanece ignorado en `.local/editorial-completion/code-contexts.json`.
+- Diff completo y `git diff --check` satisfactorios; archivos privados excluidos y barrido de patrones de secretos sin hallazgos. No se modifican herramientas, dependencias ni configuración global.
+
+No se ejecuta Jest en esta corrección: el LWC y sus pruebas permanecen idénticos a la base. Los **23/23 Jest** registrados anteriormente validan el frontend de aquellas ejecuciones. Los **106/106 Apex** del 18/11/2026 son evidencia histórica y no acreditan el árbol editado. Se conserva también la evidencia de conversión de manifiestos y protecciones de limpieza ya comprobadas, sin repetirlas ni modificar sus fuentes.
+
+Pendiente real: compilación/resolución de tipos y ejecución secuencial de las cinco suites en Salesforce, además de comprobar la etiqueta invocable en la interfaz, dentro de un encargo remoto específico autorizado y con identidad e impacto verificados en la org compartida. No desplegar el manifiesto completo por esta corrección editorial.
+
 ## Mantenimiento editorial local — 8 de diciembre de 2026
 
 Base local: rama `main`, HEAD `4b0d41cfa83c2c6263d10c583677f11abe56ea4c`, remoto `AlexC-0/posventa-garantias-salesforce`; árbol inicialmente limpio. Trabajo limitado al repositorio, sin staging, commit ni push. La única Developer Edition disponible actualmente es compartida con otros proyectos. La organización descrita como dedicada en el histórico no acredita el destino actual. No hubo conexión, autenticación ni operaciones remotas.
@@ -37,7 +57,7 @@ Identidad de organización y administrador comprobada antes de escrituras, desti
 
 Tipo estándar CaseList suficiente para los ocho conceptos solicitados. Formato Summary: estado/propietario como columnas de agrupación, y número, asunto, cliente, apertura, incidencia y resultado como detalles. Orden de apertura ascendente dentro de cada grupo; no se promete orden global entre grupos.
 
-Filtros conjuntos: tipo Case.P04_Posventa, cliente marcado P04, los tres estados abiertos e IsClosed=false. Alcance All cases sujeto al usuario ejecutor, incluidos cola y propietarios individuales. All Time, sin fechas inicial/final ni filtro por incidencia. El resultado vacío se muestra como `-` y significa Sin evaluar; el informe consume la instantánea, no calcula cobertura.
+Filtros conjuntos: tipo Case.P04_Posventa, cliente habilitado para posventa, los tres estados abiertos e IsClosed=false. Alcance All cases sujeto al usuario ejecutor, incluidos cola y propietarios individuales. All Time, sin fechas inicial/final ni filtro por incidencia. El resultado vacío se muestra como `-` y significa Sin evaluar; el informe consume la instantánea, no calcula cobertura.
 
 Carpeta propia P04_Posventa con View únicamente para P04_Responsables. P04_Responsable añade RunReports y pestaña Reports; la aplicación incluye esa pestaña. No se añaden edición de informes, administración de carpetas, View All, Modify All, reglas de compartición, dashboards, suscripciones ni exportaciones automáticas. La carpeta no sustituye CRUD/FLS ni acceso a registros. Contrato y referencias en [INFORME](INFORME.md).
 
@@ -45,7 +65,7 @@ Antes de desplegar se recuperaron aplicación y permiso: sin diferencias funcion
 
 ## Muestra e informe ejecutado como Responsable
 
-Preparación administrativa identificada: un producto temporal, cuatro casos de muestra (Nuevo en cola, En curso evaluado, Pendiente de información sin evaluar y Cerrado), y control ajeno con cliente sin marca P04/contacto/producto/caso propios. El caso del recorrido se creó después mediante UI ordinaria. Se registraron filas, grupos y recuentos esperados mediante consultas administrativas **antes** de las respectivas lecturas del informe. Esas consultas no se atribuyen al usuario ordinario.
+Preparación administrativa identificada: un producto temporal, cuatro casos de muestra (Nuevo en cola, En curso evaluado, Pendiente de información sin evaluar y Cerrado), y control ajeno con cliente sin habilitación de posventa y contacto/producto/caso propios. El caso del recorrido se creó después mediante UI ordinaria. Se registraron filas, grupos y recuentos esperados mediante consultas administrativas **antes** de las respectivas lecturas del informe. Esas consultas no se atribuyen al usuario ordinario.
 
 | Lectura UI ordinaria | Originales abiertos | Temporales abiertos | Nuevo | En curso | Pendiente de información | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -57,7 +77,7 @@ En Nuevo: dos originales del administrador y un temporal en cola. En curso y Pen
 
 La UI confirma All Time y apertura oldest-to-newest; Analytics confirma CUSTOM sin extremos. Las incidencias de 2020 siguen visibles, pero **no se preparó un registro con CreatedDate antiguo**: la ausencia de filtro temporal se acredita por definición/UI, sin presentar la incidencia como antigüedad de creación. No se garantiza consistencia entre consultas concurrentes.
 
-Tras retirar conjunto y membresías se volvió a abrir la URL directa del informe con la misma identidad ordinaria y contexto recargado. Ya no mostró definición ni filas: Salesforce redirigió a Analytics y devolvió «sObject type 'Report' is not supported». La aplicación P04 dejó de estar disponible. Es una denegación tras revocación conjunta, no una prueba aislada de retirar solo la carpeta ni una nueva autenticación REST ordinaria.
+Tras retirar conjunto y membresías se volvió a abrir la URL directa del informe con la misma identidad ordinaria y contexto recargado. Ya no mostró definición ni filas: Salesforce redirigió a Analytics y devolvió «sObject type 'Report' is not supported». La aplicación de posventa dejó de estar disponible. Es una denegación tras revocación conjunta, no una prueba aislada de retirar solo la carpeta ni una nueva autenticación REST ordinaria.
 
 ## Recorrido integrado real
 
@@ -87,7 +107,7 @@ Comandos reales: cinco `sf apex run test --class-names <suite> --synchronous --c
 
 `manifest/v1.xml` reúne **73 miembros explícitos**, sin comodines/destructivos; conversión local a Metadata API satisfactoria. [DESPLIEGUE-V1](DESPLIEGUE-V1.md) documenta dependencias, CaseStatus, paquete conjunto, permisos/grupos/cola, Flows, página, carpeta, pruebas y restauración. El despliegue completo o una instalación desde cero **no se han ejecutado**. Solo se acredita el incremental de cuatro componentes sobre la base existente.
 
-Incidencias de preparación resueltas: Salesforce rechazó primero el filtro de RecordType por etiqueta y después repetir agrupaciones como columnas de detalle; ambos despliegues se revirtieron. La versión final usa Case.P04_Posventa y columnas de agrupación. La preparación inicial de un control con tipo Master falló y revirtió la transacción; el control viable usa tipo P04 y cliente sin marca, creado administrativamente, sin ampliar privilegios ni convertir clientes originales.
+Incidencias de preparación resueltas: Salesforce rechazó primero el filtro de RecordType por etiqueta y después repetir agrupaciones como columnas de detalle; ambos despliegues se revirtieron. La versión final usa Case.P04_Posventa y columnas de agrupación. La preparación inicial de un control con tipo Master falló y revirtió la transacción; el control viable usa tipo Caso de posventa y cliente sin habilitación, creado administrativamente, sin ampliar privilegios ni convertir clientes originales.
 
 ## Restauración y revisión local
 
@@ -113,13 +133,13 @@ Los resultados siguientes corresponden a la incorporación de la consulta. El in
 
 18 de noviembre de 2026. LWC de consulta integrado y comprobado en Salesforce. Informe de pendientes, integraciones y cierre global V1 quedan fuera.
 
-Organización P04 y administrador contrastados antes de escribir; API 68.0 y alias explícito p04-posventa-dev. Sin Gmail, otras organizaciones, comunicaciones o cuentas persistentes nuevas. CLI 2.158.7, extensiones Salesforce 68.10.0 y JDK 21.0.13 conservados. Node 24.13.0 y npm 11.6.2 existentes. No había herramientas frontend en el repositorio: se añade un paquete raíz privado con el runner oficial sfdx-lwc-jest 8.0.0 y package-lock.json, exclusivamente desarrollo local.
+Organización de posventa y administrador contrastados antes de escribir; API 68.0 y alias explícito p04-posventa-dev. Sin Gmail, otras organizaciones, comunicaciones o cuentas persistentes nuevas. CLI 2.158.7, extensiones Salesforce 68.10.0 y JDK 21.0.13 conservados. Node 24.13.0 y npm 11.6.2 existentes. No había herramientas frontend en el repositorio: se añade un paquete raíz privado con el runner oficial sfdx-lwc-jest 8.0.0 y package-lock.json, exclusivamente desarrollo local.
 
 ### Implementación
 
 `p04ConsultaCaso` usa componentes estándar Lightning, etiquetas castellanas y disposición adaptable. Muestra producto/serie/fechas actuales, incidencia, siete valores de evaluación y hasta cinco relacionados visibles. Distingue Sin evaluar y Pendiente_datos; compara cuatro fechas incluyendo ausencias para avisar de reevaluación en abiertos, sin calcular cobertura. Cerrados se presentan como históricos. Date conserva el día con UTC; DateTime muestra zona.
 
-`P04ConsultaCaso.consultar` acepta solo caseId, resuelve el Asset desde el caso autorizado, exige ámbito/permisos P04 y consulta con with sharing y USER_MODE. Rechazo completo y genérico ante falta de acceso a objetos, campos o relaciones; no presenta restricciones como null. Relacionados del mismo producto, P04, excluyendo actual, CreatedDate DESC e Id DESC, LIMIT 5 después del acceso, sin recuentos ni filtrado de ocultos en cliente. Sin DML ni helpers de integridad para retornar datos.
+`P04ConsultaCaso.consultar` acepta solo caseId, resuelve el Asset desde el caso autorizado, exige ámbito y permisos de posventa y consulta con with sharing y USER_MODE. Rechazo completo y genérico ante falta de acceso a objetos, campos o relaciones; no presenta restricciones como null. Relacionados del mismo producto, de posventa, excluyendo actual, CreatedDate DESC e Id DESC, LIMIT 5 después del acceso, sin recuentos ni filtrado de ocultos en cliente. Sin DML ni helpers de integridad para retornar datos.
 
 Actualización imperativa sin caché de cliente, mediante Actualizar. La evaluación sigue siendo la acción existente y exige otra actualización del panel. Cada petición limpia contenido anterior; navegación, errores y desconexión invalidan respuestas tardías. Se conservan permisos de edición de los siete campos, compartición y todos los controles del ciclo.
 
@@ -151,7 +171,7 @@ Instalación reproducible npm ci y npm ls --all sin problemas de engines/peers. 
 
 Un único usuario reutilizable, perfil mínimo y escenario Agente temporal. Preparación administrativa: un Asset ficticio y tres Cases identificados (principal y relacionado propios; tercero reservado al administrador), referenciando cliente/contacto originales. Sin correos. Las escrituras de preparación no se atribuyen al usuario ordinario.
 
-1. Página P04 real: producto/fechas actuales, Sin evaluar y solo el relacionado visible. El caso reservado no aparece. Navegación estándar al relacionado confirmada por ruta, título y nuevo contenido.
+1. Página de Caso de posventa real: producto/fechas actuales, Sin evaluar y solo el relacionado visible. El caso reservado no aparece. Navegación estándar al relacionado confirmada por ruta, título y nuevo contenido.
 2. Evaluar garantía mediante la acción existente: confirmación guardada. Antes de pulsar Actualizar, el panel aún decía Sin evaluar; después mostró En cobertura y los siete valores persistidos. Lectura administrativa confirma propietario y autor ordinarios.
 3. Se corrigió solo el fin del producto temporal y se vació su serie. Actualizar mostró fin actual distinto, No consta en serie, instantánea anterior En cobertura y aviso de reevaluación. Lectura posterior confirmó que los siete campos y la autoría del caso no cambiaron.
 4. Revisión visual en escritorio a ancho de ventana 1536 y 960; panel estrecho de 456 px sin desbordamiento horizontal propio (scrollWidth=clientWidth). Se restauró el tamaño anterior. El aviso promocional estándar Go Mobile puede superponerse; no forma parte del LWC ni se cambió una preferencia global para ocultarlo.
@@ -214,7 +234,7 @@ Se conservan las tres suites anteriores y sus objetivos. Los fixtures ahora toma
 
 Cobertura informada del despliegue principal: P04Cola 21/21 ubicaciones, P04Ciclo 38/38, P04Caso 3/3 y P04Autorizacion 67/68. P04_EntradaCaso cubre sus cuatro elementos. Estas cifras no son cobertura global de la organización.
 
-Incidencias resueltas: orden de elementos en PermissionSet y navegación de Screen Flow; comparación de IDs de 15/18 caracteres mediante CASESAFEID; layout de acción estándar con dos columnas. La edición normal ocultaba Cerrado por una opción global: se resolvió con la acción específica P04, sin cambiar esa opción. Los intentos fallidos y guardados sin persistencia no cuentan como demostraciones satisfactorias.
+Incidencias resueltas: orden de elementos en PermissionSet y navegación de Screen Flow; comparación de IDs de 15/18 caracteres mediante CASESAFEID; layout de acción estándar con dos columnas. La edición normal ocultaba Cerrado por una opción global: se resolvió con la acción específica de posventa, sin cambiar esa opción. Los intentos fallidos y guardados sin persistencia no cuentan como demostraciones satisfactorias.
 
 ### Recorrido comprobado en la interfaz
 
@@ -251,7 +271,7 @@ Archivos del cambio: P04Cola/P04Ciclo/P04CicloTest y metadatos; adaptación de P
 
 Los resultados siguientes corresponden a la incorporación del servicio de garantía, anterior al ciclo y la consulta.
 
-18 de noviembre de 2026. Servicio único de evaluación de garantía desplegado y comprobado en P04. En esta versión aún no estaban implementados Flow, cola, ciclo completo, informes ni LWC.
+18 de noviembre de 2026. Servicio único de evaluación de garantía desplegado y comprobado en la organización de posventa verificada entonces. En esta versión aún no estaban implementados Flow, cola, ciclo completo, informes ni LWC.
 
 Organización dedicada y API 68.0 comprobadas antes de escribir; clases base activas en esa versión. Alias explícito p04-posventa-dev en cada operación. Herramientas conservadas, sin instalaciones: CLI 2.158.7, Core/Apex/LWC 68.10.0 y JDK 21.0.13. Sin Gmail, otras organizaciones ni nuevos usuarios persistentes.
 
@@ -318,7 +338,7 @@ Revisión local final: 106 archivos públicos comprobados como UTF-8 estricto, 6
 Cambios: P04Garantia/P04EvaluarGarantiaAccion/P04GarantiaTest con metadatos API 68; adaptación de P04Autorizacion; acceso a clases en tres conjuntos; manifest/garantia.xml; Demo-Garantia y Test-Garantia con plantilla Apex de demo; documentación y AGENTS. No hay cambios de campos, reglas de validación, triggers, perfiles o compartición.
 
 ```powershell
-./scripts/Demo-Garantia.ps1 -ExpectedOrgId '<identificador privado P04 verificado>'
+./scripts/Demo-Garantia.ps1 -ExpectedOrgId '<ID privado de organización verificado>'
 ```
 
 El ciclo y la asignación se incorporaron en la versión posterior.
@@ -327,7 +347,7 @@ El ciclo y la asignación se incorporaron en la versión posterior.
 
 Los resultados siguientes corresponden a la incorporación de seguridad por función.
 
-18 de noviembre de 2026. Seguridad por función implementada, desplegada y comprobada exclusivamente en P04. No se ha iniciado la evaluación automática de garantía.
+18 de noviembre de 2026. Seguridad por función implementada, desplegada y comprobada exclusivamente en la organización de posventa verificada entonces. No se ha iniciado la evaluación automática de garantía.
 
 API 68.0 y alias explícito p04-posventa-dev. Se contrastaron identidad Developer Edition y administrador antes de escribir. Sin otras organizaciones ni Gmail. Herramientas conservadas: CLI 2.158.7, extensiones Core/Apex/LWC 68.10.0 y JDK 21.0.13; sin instalaciones en esta verificación.
 
@@ -342,7 +362,7 @@ API 68.0 y alias explícito p04-posventa-dev. Se contrastaron identidad Develope
 
 Despliegues satisfactorios: compartición 30 componentes; preparación 49; completo manifest/seguridad.xml, **56 componentes, 40 pruebas y cero errores**. El manifiesto incluye objetos padres y sus hijos DX propios ya existentes; 56 no significa 56 componentes nuevos.
 
-El primer intento de preparación detectó la dependencia de Opportunity, requisitos de layout y orden de compartición, y se revirtió. Las primeras ejecuciones completas detectaron ContactAccessLevel no escribible con herencia de Account y selección implícita de tipo P04 en fixtures. Se corrigieron antes del despliegue final. Para los fixtures Master se usa un administrador aislado sin los tipos concedidos por P04_DemoAdmin, comprobando RecordTypeId null; no se retiraron permisos del administrador real ni se debilitaron aserciones.
+El primer intento de preparación detectó la dependencia de Opportunity, requisitos de layout y orden de compartición, y se revirtió. Las primeras ejecuciones completas detectaron ContactAccessLevel no escribible con herencia de Account y selección implícita de tipo de posventa en fixtures. Se corrigieron antes del despliegue final. Para los fixtures Master se usa un administrador aislado sin los tipos concedidos por P04_DemoAdmin, comprobando RecordTypeId null; no se retiraron permisos del administrador real ni se debilitaron aserciones.
 
 ### Resultados comprobados
 
@@ -365,7 +385,7 @@ El primer intento de preparación detectó la dependencia de Opportunity, requis
 
 Las acciones restringidas de Apex usan USER_MODE dentro de System.runAs. Fixtures administrativos y pruebas adicionales SYSTEM_MODE del guardián se identifican aparte. La compartición de fixtures no se confunde con las reglas reales: estas se contrastaron con el usuario persistente después del recálculo.
 
-Auditoría de permisos desplegados: cero ViewAllData/ModifyAllData, cero View All/Modify All de objetos, cero borrado y cero edición de evaluación. Perfil base sin lectura de los cuatro objetos. UserRecordAccess: agente lee cliente/contacto/producto, edita propio y no lee otros casos; responsable lee/edita todos los registros P04 comprobados; tras revocación, cero lectura/edición/borrado/transferencia en los seis registros consultados.
+Auditoría de permisos desplegados: cero ViewAllData/ModifyAllData, cero View All/Modify All de objetos, cero borrado y cero edición de evaluación. Perfil base sin lectura de los cuatro objetos. UserRecordAccess: agente lee cliente/contacto/producto, edita propio y no lee otros casos; responsable lee/edita todos los registros de posventa comprobados; tras revocación, cero lectura/edición/borrado/transferencia en los seis registros consultados.
 
 Salesforce muestra Change Owner e indica HasTransferAccess al agente propietario; la reasignación está bloqueada por P04Autorizacion, comprobada en servidor. No se afirma que ocultar el botón sea una protección. La aplicación P04 Posventa y sus cuatro pestañas se vieron con el responsable.
 
@@ -379,7 +399,7 @@ Auditoría final satisfactoria:
 
 - Administrador activo y P04_DemoAdmin exclusivamente asignado a él.
 - Usuario de pruebas activo, P04_Minimo, sin rol, conjuntos adicionales ni grupos; cero casos propios activos. Dos licencias Salesforce disponibles y dos ocupadas, para reutilizar este usuario secuencialmente.
-- Ocho registros originales conservados: dos clientes, dos contactos, dos productos y dos casos sin evaluar. Clientes marcados P04; serie y asunto revisados del modelo conservados.
+- Ocho registros originales conservados: dos clientes, dos contactos, dos productos y dos casos sin evaluar. Clientes habilitados para posventa; serie y asunto revisados del modelo conservados.
 - Garantía Norte restaurada al 19/10/2027; compra/inicio 19/10/2026. Cero casos temporales activos. Eliminación acotada mediante Remove-SecuritySample, sin purga de papelera.
 - Sesión ordinaria cerrada. Administrators Can Log in as Any User restaurado a false, comprobado tras recargar. El acceso administrativo se conserva.
 
@@ -399,9 +419,9 @@ Archivos de implementación: clases P04Autorizacion/P04SeguridadTest, fixtures d
 
 ## Histórico — Implementación del modelo completada
 
-18 de noviembre de 2026. Primera base funcional implementada, desplegada y comprobada en P04. El usuario ya puede trabajar con los datos ficticios relacionados desde la interfaz estándar. Evaluación de garantía, ciclo completo y seguridad por función siguen pendientes.
+18 de noviembre de 2026. Primera base funcional implementada, desplegada y comprobada en la organización de posventa verificada entonces. El usuario ya puede trabajar con los datos ficticios relacionados desde la interfaz estándar. Evaluación de garantía, ciclo completo y seguridad por función siguen pendientes.
 
-Implementación y despliegue acotados a datos ficticios exclusivamente en P04. Antes de escribir se contrastó Organization y, antes de asignar el permiso, la identidad de sesión del administrador esperado. Sin otras organizaciones, destinos predeterminados, usuarios nuevos ni acceso a Gmail.
+Implementación y despliegue acotados a datos ficticios exclusivamente en la organización de posventa verificada entonces. Antes de escribir se contrastó Organization y, antes de asignar el permiso, la identidad de sesión del administrador esperado. Sin otras organizaciones, destinos predeterminados, usuarios nuevos ni acceso a Gmail.
 
 ### Implementación y despliegue
 
@@ -412,9 +432,9 @@ Manifiesto explícito manifest/modelo.xml, 36 componentes y 11 tipos de metadato
 | Campos propios | 12 | Dos de garantía en Asset y diez en Case, incluidos campos futuros de evaluación/resolución |
 | Reglas de validación | 9 | Obligatoriedad, coherencia de relaciones, intervalo, incidencia y estados |
 | Tipos de registro y proceso | 2 + 1 | Asset.P04_Producto, Case.P04_Posventa y proceso de soporte propio |
-| CaseStatus | 1 | Cuatro valores P04 añadidos, conservando New/Working/Escalated/Closed |
+| CaseStatus | 1 | Cuatro estados de posventa añadidos, conservando New/Working/Escalated/Closed |
 | Layouts y aplicación | 2 + 1 | Consulta/edición estándar; app P04 Posventa |
-| Permiso y perfil | 1 + 1 | P04_DemoAdmin asignado solo al administrador; Admin contiene solo asignaciones de los layouts P04 |
+| Permiso y perfil | 1 + 1 | P04_DemoAdmin asignado solo al administrador; Admin contiene solo asignaciones de los layouts de posventa |
 | Apex | 2 clases + 4 triggers | Guardián de integridad y pruebas; sin motor de evaluación |
 
 Despliegue completo final: Succeeded, 36 componentes, cero errores de componentes, 20 tests completados y cero errores. Después se desplegó un único ajuste de visibilidad de la pestaña Asset en P04_DemoAdmin: Succeeded, un componente, sin cambios de Apex. La nueva navegación quedó comprobada visualmente.
@@ -427,15 +447,15 @@ Los layouts Master y sus asignaciones predeterminadas de Asset y Case permanecen
 | --- | --- | --- |
 | Recorrido Account → Contact → Asset → Case | Guardado coherente, evaluación vacía | Correcto |
 | Obligatoriedad de cliente/contacto/producto/incidencia/asunto | Rechazo sin guardar | Correcto |
-| Contacto o producto de otro cliente; producto ajeno a P04 | Rechazo | Correcto |
+| Contacto o producto de otro cliente; producto ajeno a posventa | Rechazo | Correcto |
 | Fin anterior al inicio | Rechazo; igualdad admitida | Correcto |
 | Garantía incompleta y contacto opcional en Asset | Admitidos, sin evaluación implícita | Correcto |
 | Incidencia futura o anterior a compra | Rechazo; hoy y día de compra admitidos | Correcto |
 | Edición inválida | Conservar los valores anteriores | Correcto |
 | Cambios de cliente/compra en padres utilizados | Rechazar si rompen las relaciones o fechas | Correcto |
 | Borrados de padres referenciados | Rechazo; eliminación ordenada propia admitida | Correcto |
-| Registros ajenos al ámbito P04 | No aplicar las restricciones P04 | Correcto en fixtures aislados |
-| Estados P04 y ámbito | Valores propios; Cerrado con IsClosed; impedir salida de ámbito | Correcto, con distinción entre rechazo nativo y guardián |
+| Registros ajenos al ámbito de posventa | No aplicar las restricciones de posventa | Correcto en fixtures aislados |
+| Estados de posventa y ámbito | Valores propios; Cerrado con IsClosed; impedir salida de ámbito | Correcto, con distinción entre rechazo nativo y guardián |
 | 200 casos válidos | 200 inserciones y 200 ediciones | Correcto |
 | 200 casos mixtos | 100 éxitos y 100 rechazos esperados | Correcto |
 | 200 contactos + 200 productos con casos | Rechazar 400 cambios incoherentes | Correcto |
@@ -450,7 +470,7 @@ Interfaz: app y layouts consultados con Playwright, edición de serie por el con
 
 ### Datos y evidencia
 
-Quedan ocho registros de demostración: dos Account, dos Contact, dos Asset y dos Case. AccountNumber P04-S03-DEMO-A/B identifica la muestra; no hay correos reales en los contactos. Se conservaron la muestra y los datos de origen. La última lectura cuenta 2 productos P04 y 2 casos P04 activos, cero cuentas P04 TEST y cero casos temporales P04 API activos. Las pruebas Apex revierten sus fixtures; Test-Api elimina solo su propio caso temporal. No se purga la papelera.
+Quedan ocho registros de demostración: dos Account, dos Contact, dos Asset y dos Case. AccountNumber P04-S03-DEMO-A/B identifica la muestra; no hay correos reales en los contactos. Se conservaron la muestra y los datos de origen. La última lectura cuenta 2 productos y 2 casos de posventa activos, cero cuentas P04 TEST y cero casos temporales P04 API activos. Las pruebas Apex revierten sus fixtures; Test-Api elimina solo su propio caso temporal. No se purga la papelera.
 
 Límites finales observados: almacenamiento de datos máximo 5 MB y restante 5 MB según la unidad/redondeo del endpoint; API máximo 15000, restante 14755 en esa lectura. Los valores restantes son una instantánea, no una reserva. Se conservan dos licencias Salesforce, una libre para la fase de permisos.
 

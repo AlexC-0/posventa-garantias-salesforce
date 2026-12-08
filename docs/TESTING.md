@@ -11,7 +11,7 @@ Base de la verificación integrada histórica: fae9fbe más el incremento del in
 - `npm run test:lwc -- --json --outputFile=.local/s08-jest.json`: **23/23**. No se repitieron instalaciones, auditorías de dependencias ni mediciones de cobertura frontend; las cifras de la consulta LWC que siguen son históricas.
 - Conversión local `sf project convert source --manifest manifest/v1.xml --output-dir .local/s08-v1-package --json`: satisfactoria, 73 miembros explícitos. No equivale a una instalación limpia ni a un despliegue completo ejecutado.
 
-Solo en un encargo remoto específico: comprobar destino e impacto y ejecutar `scripts/Test-Consulta.ps1 -ExpectedOrgId '<identificador privado P04 verificado>'`, seguido de `npm run test:lwc`. Conservar la ejecución secuencial: los fixtures de grupos de cola comparten registros. No modificar ajustes globales para ejecutar en paralelo.
+Solo en un encargo remoto específico: comprobar destino e impacto y ejecutar `scripts/Test-Consulta.ps1 -ExpectedOrgId '<ID privado de organización verificado>'`, seguido de `npm run test:lwc`. Conservar la ejecución secuencial: los fixtures de grupos de cola comparten registros. No modificar ajustes globales para ejecutar en paralelo.
 
 ## Salesforce real
 
@@ -29,7 +29,7 @@ Destino exclusivo p04-posventa-dev, API 68.0, base publicada eca51b8. Confirmar 
 
 ### Frontend reproducible
 
-Node 24.x, npm 11.x y runner oficial 8.0.0 fijado. No había paquete frontend anterior. Desde la raíz P04:
+Node 24.x, npm 11.x y runner oficial 8.0.0 fijado. No había paquete frontend anterior. Desde la raíz del repositorio:
 
 ```powershell
 npm ci
@@ -53,7 +53,7 @@ Despliegue satisfactorio real: ocho componentes con las 13 pruebas nuevas, cero 
 Repetición de pruebas sobre lo desplegado:
 
 ```powershell
-./scripts/Test-Consulta.ps1 -ExpectedOrgId '<identificador privado P04 verificado>'
+./scripts/Test-Consulta.ps1 -ExpectedOrgId '<ID privado de organización verificado>'
 ```
 
 El wrapper reproduce las cinco llamadas apex run test --synchronous --class-names <suite>, con cobertura. Se ejecutaron esas llamadas y se revisó la sintaxis del wrapper; no se duplicó la regresión solo para invocarlo. Evitar la ejecución asíncrona paralela de estas clases: sus fixtures comparten GroupMember de la cola y un intento produjo UNABLE_TO_LOCK_ROW. No se cambió la opción global de pruebas paralelas ni se modificaron las cuatro suites anteriores.
@@ -96,7 +96,7 @@ sf project deploy start --manifest manifest/ciclo.xml --target-org p04-posventa-
 Para ejecutar solo la regresión sobre la versión desplegada:
 
 ```powershell
-./scripts/Test-Ciclo.ps1 -ExpectedOrgId '<identificador privado P04 verificado>'
+./scripts/Test-Ciclo.ps1 -ExpectedOrgId '<ID privado de organización verificado>'
 ```
 
 Resultados realmente ejecutados: despliegue principal de 16 componentes, Succeeded y **93/93 pruebas** (20 modelo + 20 seguridad + 25 garantía + 28 ciclo), cero errores. Después, acción de cierre y layout: dos componentes, Succeeded, sin modificar Apex. La acción final se verificó en UI. El layout común hace que el manifiesto final reúna 17 componentes; no se afirma haber ejecutado después un despliegue único de esos 17 con otra repetición de suites. Test-Ciclo queda reproducible y comprobado sintácticamente; las 93 pruebas se ejecutaron en el despliegue.
@@ -119,7 +119,7 @@ Resultados realmente ejecutados: despliegue principal de 16 componentes, Succeed
 | Volumen | Asignación de 200 y recorrido alta→cola→toma→evaluación→cierre de 200 |
 | Regresión | Las tres suites conservan 65 pruebas y sus objetivos de modelo, acceso y servicio |
 
-Sin SeeAllData ni usuarios persistentes nuevos. Fixtures administrativos y shares explícitos de tests se distinguen de las operaciones USER_MODE bajo runAs. Las reglas de criterios no se recalculan en esos fixtures: el responsable recibe un CaseShare de prueba tras transferir, sin ampliar reglas reales. Una prueba adicional comprueba pertenencia por el grupo P04 real, además de membresías directas de cola aisladas. No hay caché de permisos/membresías que oculte revocación.
+Sin SeeAllData ni usuarios persistentes nuevos. Fixtures administrativos y shares explícitos de tests se distinguen de las operaciones USER_MODE bajo runAs. Las reglas de criterios no se recalculan en esos fixtures: el responsable recibe un CaseShare de prueba tras transferir, sin ampliar reglas reales. Una prueba adicional comprueba pertenencia por el grupo de agentes de posventa, además de membresías directas de cola aisladas. No hay caché de permisos/membresías que oculte revocación.
 
 Las nuevas reglas obligan a adaptar fixtures antiguos: alta Nuevo, toma, En curso, evaluación y resolución antes de cerrar. El antiguo cerrado sin evaluar deja de ser persistible; se comprueba primero el rechazo y la ausencia de evaluación, y después el rechazo de evaluar un cerrado válido. No se introduce bypass de test ni se desactivan validaciones. El canal administrativo de preparación con propietario explícito permanece, separado de la creación ordinaria cuyo Flow sí se ejecuta en tests.
 
@@ -132,10 +132,10 @@ Un único usuario existente con escenario Agente y un Case temporal: creación e
 Repetición detallada, incluida presentación del Flow en Feed/Create new..., en CICLO. Usar asuntos como «Atasco de papel: prueba de ciclo (ficticio)» e identificar cada temporal por su ID privado. El prefijo histórico del ciclo se conserva solo en evidencias anteriores. Identificar el temporal antes de eliminarlo; no tocar los dos casos originales. Para preparar y restaurar el usuario:
 
 ```powershell
-./scripts/Set-SecurityScenario.ps1 -ExpectedOrgId '<P04 verificada>' -ExpectedUserId '<usuario de prueba existente>' -Scenario Agente
+./scripts/Set-SecurityScenario.ps1 -ExpectedOrgId '<ID de organización verificado>' -ExpectedUserId '<usuario de prueba existente>' -Scenario Agente
 # Ejecutar la demostración y sus comprobaciones; salir de la sesión ordinaria.
 
-./scripts/Set-SecurityScenario.ps1 -ExpectedOrgId '<P04 verificada>' -ExpectedUserId '<usuario de prueba existente>' -Scenario Ninguno
+./scripts/Set-SecurityScenario.ps1 -ExpectedOrgId '<ID de organización verificado>' -ExpectedUserId '<usuario de prueba existente>' -Scenario Ninguno
 ```
 
 Restaurar también cualquier ajuste temporal de Login As y comprobarlo tras recarga. Resultado final de esta verificación: ocho originales, cero temporales activos, usuario mínimo sin concesiones ni casos propios, administrador conservado, dos licencias ocupadas. Ambos Flows activos y cola con solo los dos grupos previstos. No se envió correo.
@@ -146,7 +146,7 @@ Demo-Garantia sigue siendo una herramienta administrativa, adaptada al cierre v�
 
 Las cifras, comandos y limitaciones siguientes corresponden a la versión anterior, no al estado actual.
 
-Base publicada 4cfaf0b, exclusivamente organización P04. Leer GARANTIA para contrato, acceso y errores. Confirmar identidad mediante scripts/P04-Common.ps1 y revisar cambios remotos pertinentes antes de escribir; no usar alias predeterminado ni otra organización.
+Base publicada 4cfaf0b, exclusivamente la organización de posventa verificada entonces. Leer GARANTIA para contrato, acceso y errores. Confirmar identidad mediante scripts/P04-Common.ps1 y revisar cambios remotos pertinentes antes de escribir; no usar alias predeterminado ni otra organización.
 
 ### Despliegue y regresión ejecutados
 
@@ -181,8 +181,8 @@ Cobertura informada de las clases desplegadas: P04Garantia 90/93, P04EvaluarGara
 ### Demostración ejecutada y repetición opcional
 
 ```powershell
-./scripts/Demo-Garantia.ps1 -ExpectedOrgId '<identificador privado P04 verificado>'
-./scripts/Test-Garantia.ps1 -ExpectedOrgId '<identificador privado P04 verificado>'
+./scripts/Demo-Garantia.ps1 -ExpectedOrgId '<ID privado de organización verificado>'
+./scripts/Test-Garantia.ps1 -ExpectedOrgId '<ID privado de organización verificado>'
 ```
 
 Demo-Garantia sí se ejecutó: evaluación inicial persistida, conservación al corregir producto, reevaluación mediante el adaptador, rechazo de cerrado y reversión de los dos registros temporales. Es una comprobación administrativa. No hubo nueva UI ni REST con identidad ordinaria ni cambios de permisos del usuario persistente.
@@ -195,7 +195,7 @@ El contenido siguiente conserva sus resultados y procedimientos; no describe una
 
 ### Seguridad: preparación y despliegue
 
-Destino exclusivo P04, alias p04-posventa-dev, API 68.0. Comparar Organization.Id/OrganizationType y usuario administrativo con la referencia privada antes de escribir. Los scripts exigen ExpectedOrgId y no exportan autenticación. No usar el Playground anterior, Gmail ni destinos predeterminados.
+Destino histórico de posventa, alias p04-posventa-dev, API 68.0. Comparar Organization.Id/OrganizationType y usuario administrativo con la referencia privada antes de escribir. Los scripts exigen ExpectedOrgId y no exportan autenticación. No usar el Playground anterior, Gmail ni destinos predeterminados.
 
 Antes de repetir, revisar diferencias remotas y conservar cualquier cambio posterior del usuario. Los archivos SharingRules contienen las cinco reglas propias y la referencia original estaba vacía: si existen reglas nuevas, reconciliarlas antes de desplegar. No usar destructivos ni sobrescribir reglas ajenas. Los manifiestos de CustomObject incorporan también los hijos propios ya existentes en formato DX.
 
@@ -214,23 +214,23 @@ Resultado real final: Succeeded, 56 componentes, 40 pruebas, cero errores. Prepa
 Los siguientes valores son referencias privadas del operador, nunca literales que deban subirse a Git:
 
 ```powershell
-./scripts/New-SecurityUser.ps1 -ExpectedOrgId '<P04 verificada>'
-./scripts/New-SecuritySample.ps1 -ExpectedOrgId '<P04 verificada>'
-./scripts/Set-SecurityScenario.ps1 -ExpectedOrgId '<P04 verificada>' -ExpectedUserId '<usuario de prueba>' -Scenario Ninguno
-./scripts/Set-SecurityScenario.ps1 -ExpectedOrgId '<P04 verificada>' -ExpectedUserId '<usuario de prueba>' -Scenario Agente
-./scripts/Set-SecurityScenario.ps1 -ExpectedOrgId '<P04 verificada>' -ExpectedUserId '<usuario de prueba>' -Scenario Responsable
-./scripts/Set-SecurityScenario.ps1 -ExpectedOrgId '<P04 verificada>' -ExpectedUserId '<usuario de prueba>' -Scenario Ninguno
-./scripts/Remove-SecuritySample.ps1 -ExpectedOrgId '<P04 verificada>'
+./scripts/New-SecurityUser.ps1 -ExpectedOrgId '<ID de organización verificado>'
+./scripts/New-SecuritySample.ps1 -ExpectedOrgId '<ID de organización verificado>'
+./scripts/Set-SecurityScenario.ps1 -ExpectedOrgId '<ID de organización verificado>' -ExpectedUserId '<usuario de prueba>' -Scenario Ninguno
+./scripts/Set-SecurityScenario.ps1 -ExpectedOrgId '<ID de organización verificado>' -ExpectedUserId '<usuario de prueba>' -Scenario Agente
+./scripts/Set-SecurityScenario.ps1 -ExpectedOrgId '<ID de organización verificado>' -ExpectedUserId '<usuario de prueba>' -Scenario Responsable
+./scripts/Set-SecurityScenario.ps1 -ExpectedOrgId '<ID de organización verificado>' -ExpectedUserId '<usuario de prueba>' -Scenario Ninguno
+./scripts/Remove-SecuritySample.ps1 -ExpectedOrgId '<ID de organización verificado>'
 ```
 
-No ejecutar la lista de escenarios seguida sin sus comprobaciones intermedias. New-SecurityUser verifica licencia disponible y crea/reutiliza un único usuario de perfil mínimo y sin rol; no envía correos. New-SecuritySample requiere los clientes del modelo, los marca P04 y crea solo dos casos, abortando si ya hay temporales. IDs en .local/s04-user.json y s04-records.json.
+No ejecutar la lista de escenarios seguida sin sus comprobaciones intermedias. New-SecurityUser verifica licencia disponible y crea/reutiliza un único usuario de perfil mínimo y sin rol; no envía correos. New-SecuritySample requiere los clientes del modelo, los habilita para posventa y crea solo dos casos, abortando si ya hay temporales. IDs en .local/s04-user.json y s04-records.json.
 
 Para probar propiedad, asignar administrativamente el primer caso temporal al usuario antes del escenario Agente. No asignar la muestra original. En cada escenario consultar PermissionSetAssignment (incluido PermissionSetGroupId), GroupMember y UserRecordAccess para cliente, contacto, producto y casos propio/ajeno. Validar primero los IDs privados, no pegarlos a documentación pública. El script de escenarios aborta ante permisos o membresías ajenos a su alcance.
 
 Secuencia UI:
 
 1. Entrar como usuario ordinario mediante Login As autorizado y comprobar su identidad. Registrar el valor previo de Login Access Policies; si se habilita para la prueba, restaurarlo al final. No leer ni establecer contraseñas.
-2. Agente: abrir caso temporal propio, editar asunto conservando el prefijo «Prueba de acceso: » (el histórico utilizaba su marcador anterior) y guardar; consultar producto sin edición de compra/garantía; abrir por URL un caso P04 de otro propietario, que debe denegarse sin asunto. La limpieza contrasta ese marcador junto con los IDs exactos y las relaciones, por lo que admite el seguimiento sin buscar registros para borrar por su asunto.
+2. Agente: abrir caso temporal propio, editar asunto conservando el prefijo «Prueba de acceso: » (el histórico utilizaba su marcador anterior) y guardar; consultar producto sin edición de compra/garantía; abrir por URL un Caso de posventa de otro propietario, que debe denegarse sin asunto. La limpieza contrasta ese marcador junto con los IDs exactos y las relaciones, por lo que admite el seguimiento sin buscar registros para borrar por su asunto.
 3. Retirar concesiones del agente, aplicar responsable y renovar contexto. Corregir temporalmente garantía con fecha válida; verificar persistencia y restaurar el valor original. Reasignar el segundo caso temporal al integrante activo del equipo, con Send notification email desactivado.
 4. Retirar conjuntos y grupos; comprobar en servidor cero acceso, incluso manteniendo la propiedad. Recargar/acceder por URL al caso propio en el navegador ordinario: denegación efectiva.
 5. Salir del usuario, eliminar solo temporales con Remove-SecuritySample y restaurar la política administrativa. Comprobar ocho registros originales, garantía original y usuario mínimo.
@@ -240,7 +240,7 @@ Se ejecutaron New-SecurityUser, New-SecuritySample, Set-SecurityScenario y Remov
 ### Pruebas Apex y resultados
 
 ```powershell
-./scripts/Test-Seguridad.ps1 -ExpectedOrgId '<P04 verificada>'
+./scripts/Test-Seguridad.ps1 -ExpectedOrgId '<ID de organización verificado>'
 ```
 
 El wrapper queda para repetición independiente y se revisó su sintaxis; las 40 pruebas de esta entrega se ejecutaron realmente dentro del despliegue RunSpecifiedTests, no mediante una segunda ejecución del wrapper.
@@ -251,7 +251,7 @@ P04SeguridadTest: 20 pruebas con dos agentes aislados, responsable y usuario sin
 | --- | --- | --- |
 | Agente USER_MODE | Crear/editar propio, lote 200 | Permitido |
 | Agente USER_MODE | Caso ajeno/no compartido, padres y garantía | Rechazado |
-| Responsable USER_MODE | Altas P04, corrección y casos de equipo | Permitido |
+| Responsable USER_MODE | Altas de posventa, corrección y casos de equipo | Permitido |
 | Responsable USER_MODE | Reasignación dentro/fuera de equipo | Permitida/rechazada |
 | Ambos USER_MODE | Siete campos de evaluación y borrados | Rechazados |
 | Sin permisos y revocación USER_MODE | Lectura/escritura aun siendo propietario | Rechazadas |
@@ -260,7 +260,7 @@ P04SeguridadTest: 20 pruebas con dos agentes aislados, responsable y usuario sin
 | UI responsable | Garantía y reasignación sin correo | Persistencia confirmada |
 | UI tras revocación | URL del caso propio | Acceso denegado |
 
-P04ModeloTest: 20/20 de regresión. Dos fixtures Master ahora usan un administrador aislado sin la concesión P04 de tipos, manteniendo aserciones de ámbito y comprobando RecordTypeId null. No se alteraron asignaciones del administrador real. El resto del contrato de integridad permanece.
+P04ModeloTest: 20/20 de regresión. Dos fixtures Master ahora usan un administrador aislado sin la concesión de tipos de posventa, manteniendo aserciones de ámbito y comprobando RecordTypeId null. No se alteraron asignaciones del administrador real. El resto del contrato de integridad permanece.
 
 Cobertura informada por el despliegue de seguridad: P04Autorizacion 61/62 ubicaciones y cuatro triggers 10/10; total 71/72 de los componentes Apex informados. P04Integridad no cambió y no aparece en ese informe de cobertura; no atribuirle esa cifra ni trasladar la cobertura histórica a esta ejecución. Sin pruebas de concurrencia, colas, fusiones/undelete ni motor de evaluación.
 
@@ -268,13 +268,13 @@ Cobertura informada por el despliegue de seguridad: P04Autorizacion 61/62 ubicac
 
 El contenido siguiente describe la ejecución administrativa anterior y sus procedimientos, no el estado final ni las restricciones ordinarias de seguridad.
 
-Usar únicamente la organización P04 identificada, alias p04-posventa-dev, API 68.0. Nunca establecer destinos predeterminados. No ejecutar en el Playground anterior ni consultar Gmail. No se necesita reinstalar herramientas.
+Usar únicamente la organización de posventa identificada históricamente, alias p04-posventa-dev, API 68.0. Nunca establecer destinos predeterminados. No ejecutar en el Playground anterior ni consultar Gmail. No se necesita reinstalar herramientas.
 
 ### Despliegue acotado
 
 manifest/modelo.xml enumera 36 componentes, sin comodines ni destructivos: 12 campos, nueve validaciones, dos tipos de registro, un proceso de soporte, CaseStatus, dos layouts, una aplicación, un permiso administrativo, asignaciones de layout Admin, dos clases y cuatro triggers.
 
-CaseStatus conserva los cuatro valores originales New/Working/Escalated/Closed y añade cuatro P04. Antes de repetir un despliegue, contrastar el estado actual: si alguien ha añadido o modificado valores fuera de este paquete, reconciliarlos expresamente antes de enviar el archivo. No desactivar valores ajenos. El perfil contiene solo dos asignaciones de layout por tipo P04, no permisos generales ni asignaciones master.
+CaseStatus conserva los cuatro valores originales New/Working/Escalated/Closed y añade los cuatro estados de posventa. Antes de repetir un despliegue, contrastar el estado actual: si alguien ha añadido o modificado valores fuera de este paquete, reconciliarlos expresamente antes de enviar el archivo. No desactivar valores ajenos. El perfil contiene solo dos asignaciones de layout por tipo de posventa, no permisos generales ni asignaciones master.
 
 ```powershell
 sf data query --target-org p04-posventa-dev --query 'SELECT Id, OrganizationType FROM Organization' --json
@@ -289,7 +289,7 @@ El proceso de soporte referencia las etiquetas de CaseStatus; validaciones y reg
 ### Pruebas Apex
 
 ```powershell
-./scripts/Test-Modelo.ps1 -ExpectedOrgId '<identificador P04 verificado>'
+./scripts/Test-Modelo.ps1 -ExpectedOrgId '<ID de organización verificado>'
 ```
 
 La identidad es obligatoria y se comprueba antes de ejecutar. Las 20 pruebas no usan SeeAllData; crean fixtures propios que Salesforce revierte automáticamente. En API 68.0 el acceso por defecto de Apex es modo usuario: las pruebas de integridad emplean DML/SOQL en modo sistema explícito para no depender de asignaciones de permisos aún no aplicadas durante el despliegue. Las consultas del guardián también declaran WITH SYSTEM_MODE para detectar referencias aunque el usuario no pueda verlas. Esto no otorga acceso de lectura al usuario ni sustituye pruebas CRUD/FLS. [Cambio oficial del modo predeterminado](https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/versioned-behavior-changes.html).
@@ -299,18 +299,18 @@ La identidad es obligatoria y se comprueba antes de ejecutar. Las 20 pruebas no 
 | Recorrido válido | Guardado y resultado/momento/motivo de garantía vacíos |
 | Campos obligatorios | Rechazo explícito, sin persistencia |
 | Contacto del producto/caso de otro cliente o sin cliente | Rechazo |
-| Producto de otro cliente o fuera de P04 | Rechazo |
+| Producto de otro cliente o fuera de posventa | Rechazo |
 | Fin de garantía anterior al inicio | Rechazo; fechas iguales admitidas |
 | Garantía incompleta/contacto de producto opcional | Aceptados; no se calcula evaluación |
 | Incidencia futura | Rechazo; día actual admitido |
 | Incidencia anterior a compra | Rechazo; mismo día admitido |
 | Edición inválida | Rechazo y conservación de valores previos |
-| Estados y cambio de tipo de registro | Cuatro estados propios; no salir de P04; Cerrado implica IsClosed |
+| Estados y cambio de tipo de registro | Cuatro estados propios; no salir del ámbito de posventa; Cerrado implica IsClosed |
 | Cambio de cliente de contacto utilizado | Rechazo, tanto si referencia producto como solo caso |
 | Cambio de cliente/compra del producto con casos | Rechazo si rompe contrato; compra igual a incidencia o vacía admitida |
 | Cambio válido de garantía del producto | No modifica ni genera evaluación |
 | Borrados de padres referenciados | Rechazo; borrado ordenado de datos propios permitido |
-| Registros fuera del ámbito P04 | No se aplican restricciones P04 |
+| Registros fuera del ámbito de posventa | No se aplican restricciones de posventa |
 | Lote de 200 casos válidos | 200 inserciones y 200 ediciones correctas |
 | Lote mixto de 200 | 100 guardados y 100 rechazados con motivo esperado |
 | Lote de 200 contactos y 200 productos con casos | 400 cambios incoherentes rechazados |
@@ -324,8 +324,8 @@ Después de un despliegue satisfactorio, asignar P04_DemoAdmin solo al administr
 
 ```powershell
 sf org assign permset --name P04_DemoAdmin --target-org p04-posventa-dev --json
-./scripts/New-Demo.ps1 -ExpectedOrgId '<identificador P04 verificado>'
-./scripts/Test-Api.ps1 -ExpectedOrgId '<identificador P04 verificado>'
+./scripts/New-Demo.ps1 -ExpectedOrgId '<ID de organización verificado>'
+./scripts/Test-Api.ps1 -ExpectedOrgId '<ID de organización verificado>'
 ```
 
 La muestra deja ocho registros: dos clientes, dos contactos sin datos de comunicación, dos productos y dos casos. Las claves AccountNumber de compatibilidad permiten encontrarlos; se conservan para evitar duplicados. Los nombres visibles son Taller Norte/Sur (ficticio), Impresora N1/S1 (ficticia) y asuntos descriptivos de la incidencia. Un producto tiene garantía completa y el otro incompleta; ambos casos siguen sin evaluar. Si la muestra ya existe, el script se detiene sin duplicarla ni modificarla. Sus identificadores solo se guardan en .local/s03-demo.json, ignorado. Conservar la muestra original para demostraciones y comprobaciones posteriores.
@@ -334,7 +334,7 @@ Test-Api crea un caso temporal y verifica creación, edición, rechazo de fecha 
 
 ### Interfaz estándar
 
-Abrir la aplicación Posventa y garantías. Consultar el cliente/contacto, el producto y el caso de muestra. En producto: comprobar cliente, contacto, compra y fechas de garantía. En caso: comprobar relaciones, incidencia, estado y evaluación vacía; editar asunto y guardar. Confirmar por API la persistencia. Verificar que el layout propio corresponde solo al tipo P04 y que las asignaciones master originales se conservan.
+Abrir la aplicación Posventa y garantías. Consultar el cliente/contacto, el producto y el caso de muestra. En producto: comprobar cliente, contacto, compra y fechas de garantía. En caso: comprobar relaciones, incidencia, estado y evaluación vacía; editar asunto y guardar. Confirmar por API la persistencia. Verificar que el layout propio corresponde solo al tipo de posventa y que las asignaciones master originales se conservan.
 
 Registrar resultados reales en STATUS, incluidos despliegue, pruebas Apex/API, consulta/edición UI y datos residuales. Una prueba administrativa no acredita acceso de agente, responsable o usuario sin permisos. La comprobación de seguridad por función se realizó después, reutilizando la segunda plaza Salesforce.
 ### Resultado ejecutado
