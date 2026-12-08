@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description>Ficha propia P04: acciones existentes, consulta de garantía y detalles estándar.</description>
+    <description>Ficha de posventa: acciones existentes, consulta de garantía y detalles estándar.</description>
     <flexiPageRegions><itemInstances><componentInstance><componentName>force:highlightsPanel</componentName><identifier>p04Highlights</identifier></componentInstance></itemInstances><name>header</name><type>Region</type></flexiPageRegions>
     <flexiPageRegions>
         <itemInstances><componentInstance><componentName>c:p04ConsultaCaso</componentName><identifier>p04Consulta</identifier></componentInstance></itemInstances>
@@ -18,7 +18,7 @@
         <componentInstanceProperties><name>tabs</name><value>p04SidebarTabs</value></componentInstanceProperties>
         <componentName>flexipage:tabset</componentName><identifier>p04Sidebar</identifier>
     </componentInstance></itemInstances><name>sidebar</name><type>Region</type></flexiPageRegions>
-    <masterLabel>P04 Caso de posventa</masterLabel>
+    <masterLabel>Caso de posventa</masterLabel>
     <sobjectType>Case</sobjectType>
     <template><name>flexipage:recordHomeTemplateDesktop</name></template>
     <type>RecordPage</type>

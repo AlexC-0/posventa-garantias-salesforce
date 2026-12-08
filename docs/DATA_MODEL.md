@@ -51,7 +51,7 @@ Los controles son masivos y se ejecutan sin depender de visibilidad ni permisos 
 
 Se añaden P04_Nuevo (Nuevo), P04_EnCurso (En curso), P04_PendienteInformacion (Pendiente de información) y P04_Cerrado (Cerrado, closed=true) a CaseStatus conservando todos los valores previos. Proceso de soporte P04_Posventa, por defecto P04_Nuevo, y tipo de registro propio. No se alteran procesos ajenos. La API se valida expresamente porque un tipo de registro no restringe por sí solo todos los valores escritos por API.
 
-Layouts de producto/caso y aplicación Lightning P04 Posventa. Case incluye SuppliedEmail por requisito de plataforma, vacío en la muestra; OwnerId tiene control estándar y autorización de servidor. Se conservan los layouts ajenos. P04_Minimo también asigna los layouts propios y añade cliente/contacto; permisos ordinarios separados de P04_DemoAdmin, reservado al administrador. Con el servicio de garantía, los conjuntos incorporan acceso a las clases de evaluación sin ampliar FLS de edición.
+Layouts de producto/caso y aplicación Lightning Posventa y garantías. Case incluye SuppliedEmail por requisito de plataforma, vacío en la muestra; OwnerId tiene control estándar y autorización de servidor. Se conservan los layouts ajenos. P04_Minimo también asigna los layouts propios y añade cliente/contacto; permisos ordinarios separados de P04_DemoAdmin, reservado al administrador. Con el servicio de garantía, los conjuntos incorporan acceso a las clases de evaluación sin ampliar FLS de edición.
 
 ## Evaluación y ciclo
 

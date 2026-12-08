@@ -1,6 +1,6 @@
 /** Autorización de escritura P04. No es un servicio de consulta ni evalúa garantías. */
 public without sharing class P04Autorizacion {
-    private static final String DENEGADO = 'P04: operación no autorizada.';
+    private static final String DENEGADO = 'Operación no autorizada.';
     private static final List<String> EVALUACION = new List<String>{
         'P04_ResultadoGarantia__c','P04_MotivoGarantia__c','P04_CompraEvaluada__c',
         'P04_InicioEvaluado__c','P04_FinEvaluado__c','P04_IncidenciaEvaluada__c','P04_EvaluadaEl__c'

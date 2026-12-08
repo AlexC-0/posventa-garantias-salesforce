@@ -20,7 +20,7 @@
         <enabled>true</enabled>
         <name>P04_Usar</name>
     </customPermissions>
-    <description>Acceso ordinario P04 sin borrado ni escritura directa de evaluación. Requiere compartición y pertenencia al equipo.</description>
+    <description>Acceso ordinario de posventa sin borrado ni escritura directa de evaluación. Requiere compartición y pertenencia al equipo.</description>
     <fieldPermissions>
         <editable>false</editable>
         <field>Account.Description</field>
@@ -165,7 +165,7 @@
         <enabled>true</enabled>
         <flow>P04_EvaluarGarantia</flow>
     </flowAccesses>
-    <label>P04 Agente</label>
+    <label>Agente de posventa</label>
     <objectPermissions>
         <allowCreate>false</allowCreate>
         <allowDelete>false</allowDelete>

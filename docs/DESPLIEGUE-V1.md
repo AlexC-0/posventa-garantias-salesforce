@@ -1,52 +1,35 @@
-# Despliegue y comprobación de V1
+# Composición y comprobación local de V1
 
-Destino: exclusivamente la Developer Edition dedicada y verificada de P04, API 68.0. Este procedimiento describe la composición final; **no acredita una instalación desde cero**. En la validación integrada de V1 se desplegaron incrementalmente cuatro componentes sobre modelo, seguridad, garantía, ciclo y consulta. No crear otra organización ni reiniciar datos para repetirlo.
+API 68.0. Actualmente solo hay una Developer Edition compartida con otros proyectos. La verificación del 18/11/2026 describía una organización dedicada; esa evidencia no acredita identidad, aislamiento ni configuración actuales. No crear otra org. Este mantenimiento se limita al repositorio: sin autenticación, despliegues, cambios de perfiles/permisos, datos ni configuración remota.
 
-## Preparación y dependencias
+## Composición y dependencias
 
-1. Confirmar raíz Git, rama, remotos, estado y cambios posteriores. Leer AGENTS y STATUS. No ejecutar staging, commit ni push; dejar los cambios preparados para revisión.
-2. Verificar identidad de organización y administrador; alias `p04-posventa-dev` explícito en cada comando. `scripts/P04-Common.ps1` expone `Assert-P04Target -ExpectedOrgId '<ID privado verificado>'`. No usar `org display` ni publicar autenticaciones.
-3. Usar herramientas existentes: Node 24.x, npm 11.x, Salesforce CLI y API 68.0. `npm ci` solo cuando haga falta reconstruir dependencias locales desde el lockfile; no instalar herramientas globales por rutina.
-4. Antes de enviar metadatos compartidos, contrastar CaseStatus, perfiles/layouts, aplicación y reglas OWD/compartición con el destino. Preservar valores y concesiones ajenas. Los archivos Admin contienen asignaciones P04; no son una sustitución integral del perfil. Account Private depende de Opportunity Private, incluidos conjuntamente. Esta política afecta a la organización dedicada y no debe aplicarse automáticamente en otro entorno.
+`manifest/v1.xml` reúne 73 miembros explícitos, sin comodines ni destructivos. La conversión local comprueba su composición; **no acredita una instalación desde cero**. El 18/11/2026 se desplegaron incrementalmente cuatro componentes del informe sobre la base existente y pasaron 106/106 Apex secuenciales y 23/23 Jest. Esos resultados son históricos y no verifican los cambios locales posteriores.
 
-`manifest/v1.xml` reúne explícitamente los miembros de los incrementos funcionales, sin comodines ni destructivos. No ejecutar sucesivamente los manifiestos históricos sobre los archivos finales: los triggers y permisos actuales dependen de componentes añadidos después.
+Dependencias: CaseStatus → proceso/tipos y campos/validaciones; permisos personalizados y grupos → autorización y cola; modelo + cola → ciclo y Flow de entrada; servicio → adaptador y Flow de evaluación → acción/layout; Apex de consulta → LWC → FlexiPage → asignaciones de aplicación; grupo Responsable → carpeta View → informe. Metadata API resuelve las referencias del paquete conjunto.
 
-Dependencias del paquete final: CaseStatus → proceso/tipos y campos/validaciones; permisos personalizados y grupos → autorización y cola; modelo + cola → ciclo y Flow de entrada; servicio → adaptador y Flow de evaluación → acción/layout; Apex de consulta → LWC → FlexiPage → asignaciones de aplicación; grupo Responsable → carpeta View → informe. Los conjuntos referencian las clases/Flow/tipos existentes. Metadata API resuelve las referencias del paquete conjunto.
+Los manifiestos se denominan por sus componentes: modelo.xml, seguridad-comparticion.xml, seguridad-configuracion.xml, seguridad.xml, garantia.xml, ciclo.xml, consulta.xml e informe.xml. Se conservan miembros y versión API. No aplicarlos sucesivamente como paquetes históricos inmutables: apuntan a las fuentes finales y sus dependencias actuales.
 
-## Comandos
+## Comprobaciones locales
 
-Para el incremento del informe, con modelo, seguridad, garantía, ciclo y consulta ya presentes:
+Desde la raíz, elegir un directorio temporal nuevo dentro de .local:
 
 ```powershell
-sf project deploy start --manifest manifest/sesion08.xml --target-org p04-posventa-dev --test-level NoTestRun --wait 3 --json
-```
-
-Para reconstruir la composición completa en la **misma Developer Edition**, solo tras revisar diferencias y necesidad:
-
-```powershell
-sf project deploy start --metadata StandardValueSet:CaseStatus --target-org p04-posventa-dev --test-level NoTestRun --wait 3 --json
-sf project deploy start --manifest manifest/v1.xml --target-org p04-posventa-dev --test-level NoTestRun --wait 5 --json
-```
-
-NoTestRun se limita aquí al despliegue de desarrollo; **no sustituye** las cinco suites posteriores ni describe un despliegue productivo. Si la CLI pierde la respuesta o devuelve un trabajo pendiente, consultar `sf project deploy report --job-id '<ID privado>' --target-org p04-posventa-dev --wait 5 --json` hasta conocer el resultado. No iniciar otro despliegue a ciegas.
-
-Después del despliegue:
-
-```powershell
-./scripts/Test-Consulta.ps1 -ExpectedOrgId '<ID privado verificado>'
+sf project convert source --manifest manifest/v1.xml --output-dir .local/editorial-v1-package --json
 npm run test:lwc
 git diff --check
 ```
 
-Test-Consulta ejecuta Modelo, Seguridad, Garantía, Ciclo y Consulta **secuencialmente**, con cobertura. La ejecución paralela de las suites durante la comprobación de la consulta LWC bloqueó fixtures compartidos de cola; no cambiar controles ni ajustes globales. Los resultados finales reales se registran en STATUS; un comando documentado no implica que se haya vuelto a ejecutar.
+Contrastar los pares tipo/miembro y la versión de v1.xml con package.xml generado. Analizar XML, JSON, rutas, referencias y sintaxis PowerShell. Las comprobaciones de muestras usan datos en memoria; no ejecutar New-Demo, Test-Api ni scripts de seguridad/garantía contra Salesforce. Resultados y límites en [STATUS](STATUS.md).
 
-## Configuración y validación funcional
+## Condiciones para un encargo remoto posterior
 
-- Confirmar ambos Flows `P04_EntradaCaso` y `P04_EvaluarGarantia` activos, cola P04 con sus dos grupos y sin correo, guardián/ciclo vigentes.
-- P04_DemoAdmin solo para el administrador autorizado. Reutilizar el usuario P04_Minimo sin rol; nunca crear otra plaza por rutina. Conjuntos y grupos se aplican conjuntamente mediante Set-SecurityScenario. IDs privados se obtienen y contrastan en el entorno, no se versionan.
-- Crear los ocho registros originales con New-Demo solo en un entorno donde no existan: el script aborta ante muestra previa. En esta organización **no ejecutarlo de nuevo** ni alterar originales. La demostración usa temporales identificados.
-- Comprobar la página Case P04 asignada solo a app/tipo/perfiles Large, con evaluación, propietario, cierre y LWC. Recarga completa si Lightning mantiene la asignación anterior.
-- Carpeta P04 Posventa compartida con P04_Responsables como View; permiso RunReports sin edición/administración de informes. Abrir desde Reports y contrastar filtros, filas y recuentos con el Responsable, después denegar acceso al retirar concesiones.
-- Realizar [DEMO-V1](DEMO-V1.md), conservar los originales y restaurar concesiones, membresías y política Login As. Eliminar solo IDs de temporales registrados, sin purgar.
+Antes de cualquier conexión autorizada, comprobar organización y administrador contra la referencia privada. El alias histórico `p04-posventa-dev` no acredita identidad; usar siempre destino explícito. `scripts/P04-Common.ps1` ofrece `Assert-P04Target -ExpectedOrgId '<ID privado verificado>'`, que comprueba ID y Developer Edition, pero no acredita aislamiento ni ausencia de impacto en otros proyectos. No usar org display ni publicar autenticaciones.
 
-La instalación completa debe contrastarse en un futuro entorno autorizado antes de atribuirle éxito desde cero. No se declaran CI remota, producción, carga, concurrencia ni envío de comunicaciones. El despliegue versiona la definición; asignar personas reales y aceptar autenticación/MFA siguen siendo operaciones explícitas del entorno.
+CaseStatus, Admin y las reglas OWD/compartición afectan al entorno compartido. No desplegar manifest/v1.xml ni los manifiestos históricos completos allí. Un futuro cambio requiere comparar con el destino, conservar configuración ajena y preparar un paquete específico sin destructivos. Account Private depende de Opportunity Private; no aplicar esa política global como parte de una revisión de etiquetas. Admin contiene asignaciones de layouts, no una copia integral del perfil.
+
+Conservar los ocho originales. New-Demo aborta ante AccountNumber existente; no renombrar datos remotos para adaptar etiquetas. Reutilizar P04_Minimo y no crear otra cuenta. Los scripts de preparación y limpieza modifican datos o permisos y requieren un encargo específico. No repetir demostraciones por rutina ni habilitar Login As para una revisión local.
+
+Tras un despliegue específico autorizado quedarían por comprobar: etiquetas en app, selector LWC, página, acciones, Flows, cola, permisos y carpeta/informe; mensajes reales de validación/Apex; navegación y acceso ordinario. Las cinco suites Apex se ejecutarían secuencialmente con Test-Consulta para evitar bloqueos de fixtures compartidos, sin atribuirles de antemano el resultado histórico. Jest no prueba permisos ni integración real.
+
+No hay workflow de GitHub Actions en la referencia 4b0d41c. No se declaran CI remota, producción, carga, concurrencia ni instalación limpia. Los procedimientos y resultados anteriores permanecen en [TESTING](TESTING.md), [ACEPTACION-V1](ACEPTACION-V1.md) y [STATUS](STATUS.md).

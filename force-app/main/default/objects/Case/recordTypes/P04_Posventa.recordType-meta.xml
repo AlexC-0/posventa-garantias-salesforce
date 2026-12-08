@@ -3,7 +3,7 @@
     <fullName>P04_Posventa</fullName>
     <active>true</active>
     <businessProcess>P04_Posventa</businessProcess>
-    <description>Registros del Proyecto 04; no convierte datos existentes.</description>
+    <description>Registros de posventa; no convierte datos existentes.</description>
     <label>Caso de posventa</label>
     <picklistValues>
         <picklist>Origin</picklist>

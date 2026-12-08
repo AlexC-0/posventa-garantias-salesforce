@@ -1,4 +1,4 @@
-# Proyecto 04 — Alcance y diseño de V1
+# Posventa y garantías — Alcance y diseño de V1
 
 Actualizado en la validación integrada de V1, 18 de noviembre de 2026. Se conserva el alcance V1. La base Account/Contact/Asset/Case, validaciones, seguridad por función y servicio único de evaluación explícita están implementados y desplegados en P04. Contrato en [DATA_MODEL](DATA_MODEL.md), permisos en [SECURITY](SECURITY.md), servicio en [GARANTIA](GARANTIA.md) y resultados en [STATUS](STATUS.md). El [ciclo](CICLO.md) coordina cola, asignación y cierre. La [consulta LWC](CONSULTA.md) y el [informe](INFORME.md) completan el alcance; [ACEPTACION-V1](ACEPTACION-V1.md) relaciona los doce criterios con sus evidencias.
 

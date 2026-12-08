@@ -1,6 +1,8 @@
 # Informe de casos pendientes
 
-En **P04 Posventa → Reports/Informes → All Reports/Todos los informes**, abrir **P04 Casos pendientes**, carpeta **P04 Posventa**. También se encuentra en las carpetas compartidas. La pestaña estándar se incluye en la aplicación y se hace visible al Responsable.
+En **Posventa y garantías → Reports/Informes → All Reports/Todos los informes**, abrir **Casos de posventa pendientes**, carpeta **Informes de posventa**. También se encuentra en las carpetas compartidas. La pestaña estándar se incluye en la aplicación y se hace visible al Responsable.
+
+Las etiquetas anteriores describen los metadatos locales actuales; no se han desplegado. La evidencia ordinaria del 18/11/2026 corresponde a las etiquetas históricas.
 
 ## Contrato
 
@@ -10,7 +12,7 @@ Informe estándar de formato Summary, tipo estándar **Cases / CaseList**. Ese t
 - Estados Nuevo, En curso y Pendiente de información; además `IsClosed=false`. Cerrado queda fuera.
 - Alcance All cases, que incluye cola y personas, siempre sujeto al acceso efectivo del ejecutor. No significa acceso administrativo.
 - Apertura **All Time**: rango CUSTOM sin fecha inicial ni final. Tampoco se filtra por incidencia.
-- Agrupaciones por estado y después propietario. La cola aparece como **P04 Entrada posventa**, las personas por su nombre; recuentos por grupo y total.
+- Agrupaciones por estado y después propietario. La cola aparece como **Entrada de posventa**, las personas por su nombre; recuentos por grupo y total.
 - Detalles: número, asunto, cliente, apertura, incidencia y resultado registrado. Estado y propietario se presentan en las columnas de agrupación: Salesforce rechaza duplicarlos como columnas de detalle.
 - Orden de los detalles por apertura ascendente dentro de cada grupo. No se promete un orden global entre grupos ni desempate por otro campo.
 
@@ -26,7 +28,7 @@ Los campos de agrupación y los ocho conceptos solicitados ya están autorizados
 
 ## Metadatos y comprobación
 
-`manifest/sesion08.xml` contiene carpeta, informe, aplicación y conjunto Responsable. Referencias por nombres API, sin IDs privados. El filtro de tipo usa `Case.P04_Posventa` en Metadata API; Analytics lo devuelve como la etiqueta `Caso de posventa`. No sustituirlo por un ID ni confundir ambos formatos.
+`manifest/informe.xml` contiene carpeta, informe, aplicación y conjunto Responsable. Referencias por nombres API, sin IDs privados. El filtro de tipo usa `Case.P04_Posventa` en Metadata API; Analytics lo devuelve como la etiqueta `Caso de posventa`. No sustituirlo por un ID ni confundir ambos formatos.
 
 La definición se contrasta con Analytics `/reports/{id}/describe` y con la interfaz ordinaria. Preparar y registrar antes de ejecutar una muestra con los tres estados abiertos, cola/persona, evaluados/sin evaluar y cerrado. Comparar números de caso, grupos y total; volver a ejecutar después de una transición o cierre. Distinguir originales, temporales y consultas administrativas. Evidencias reales y limitaciones en [STATUS](STATUS.md); recorrido integrado en [DEMO-V1](DEMO-V1.md).
 

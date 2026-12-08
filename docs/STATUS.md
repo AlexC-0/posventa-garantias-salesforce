@@ -1,5 +1,32 @@
 # Estado de V1 y evidencias de verificación
 
+## Mantenimiento editorial local — 8 de diciembre de 2026
+
+Base local: rama `main`, HEAD `4b0d41cfa83c2c6263d10c583677f11abe56ea4c`, remoto `AlexC-0/posventa-garantias-salesforce`; árbol inicialmente limpio. Trabajo limitado al repositorio, sin staging, commit ni push. La única Developer Edition disponible actualmente es compartida con otros proyectos. La organización descrita como dedicada en el histórico no acredita el destino actual. No hubo conexión, autenticación ni operaciones remotas.
+
+Cambios: aplicación **Posventa y garantías**, informe **Casos de posventa pendientes**, carpeta **Informes de posventa** y selector LWC **Consulta de posventa**. Revisadas etiquetas/descripciones de página, Flows, acciones, cola, grupos, permisos, campos, tipos y proceso. Mensajes de validación/Apex sin prefijo interno; adaptadas las aserciones y comprobaciones API que lo consumían. El título funcional de la tarjeta y su implementación permanecen iguales.
+
+Los productores de datos ficticios usan nombres y asuntos funcionales. Se conservan AccountNumber, marcadores de salida y esquema/rutas de los archivos privados. Los selectores reconocen la muestra anterior y la nueva. Remove-SecuritySample exige los ocho IDs originales del archivo privado y dos temporales distintos; la plantilla comprueba marcador del asunto, cliente, contacto, producto y tipo antes de borrar solo esos temporales. El marcador permite editar el seguimiento conservando la identificación. Las comprobaciones posteriores de los ocho originales revierten la transacción si fallan. No se crearon, renombraron ni eliminaron registros en Salesforce.
+
+Ocho manifiestos renombrados por componentes: modelo, seguridad, seguridad-comparticion, seguridad-configuracion, garantia, ciclo, consulta e informe. Todos conservan exactamente miembros y API 68.0; referencias documentales actualizadas. Los nombres API de componentes, estados, permisos, campos y P04_Minimo se mantienen. La comparación estructural de XML confirma fórmulas, filtros, asignaciones, permisos efectivos y compartición sin cambios; las clases Apex de aplicación y sus suites consumidoras solo cambian literales.
+
+Comprobaciones ejecutadas localmente:
+
+- `npm run test:lwc`: **23/23**, una suite satisfactoria. No acredita integración ni permisos Salesforce.
+- `sf project convert source --manifest manifest/v1.xml --output-dir .local/editorial-v1-package --json`: salida 0. Convertida también una copia de HEAD en `.local/editorial-v1-before-source`, con salida en `.local/editorial-v1-before-package`. El manifiesto de origen conserva 73 miembros y API 68.0; los dos package.xml generados contienen los mismos **79 pares tipo/miembro**, misma API y ningún miembro añadido o retirado entre conversiones. La expansión incluye hijos de objetos/compartición y la representación de carpeta de informes del conversor; no equivale a un despliegue.
+- `python .local/editorial-verify.py`: UTF-8 estricto, XML/JSON válidos, enlaces locales existentes, 195 referencias de manifiestos resueltas y estructuras protegidas conservadas. Detalle privado en `.local/editorial-verification.json`.
+- `& ./.local/editorial-muestras-tests.ps1`: **15 comprobaciones** de los wrappers originales mediante funciones sustitutas, incluidas muestras antigua/nueva, exclusión de datos ajenos y rechazo de IDs originales, repetidos o inválidos. Sin llamadas a sf.
+- **69 casos de selectores** en memoria: asuntos antiguos/nuevos, asunto histórico revisado, IDs, cliente, contacto, producto, tipo y exclusión de registros ajenos/originales. Correspondencia comprobada con consultas y guardas Apex; no es compilación ni ejecución Apex.
+- Parser de PowerShell: **13 scripts sin errores de sintaxis**. `git diff --check` satisfactorio; exclusiones privadas y barrido de patrones de secretos sin hallazgos en archivos versionables. Sin workflow de GitHub Actions en la referencia revisada.
+
+Herramientas observadas: Git 2.56.1.windows.2, Node 24.13.0, npm 11.6.2, Salesforce CLI 2.158.7 y PowerShell 5.1.19041.6456. Sin instalaciones ni actualizaciones. La CLI necesitó acceso a su log habitual fuera del repositorio para la conversión local; los intentos restringidos fallaron por EPERM, y las conversiones finales terminaron correctamente sin conexión a una org.
+
+Pendiente: compilar y ejecutar en Salesforce los mensajes/scripts modificados, y comprobar etiquetas, navegación, Flow, permisos y carpeta/informe en la interfaz real después de un despliegue específico autorizado y un análisis de impacto en la org compartida. No desplegar el manifiesto completo. No se repiten ni se atribuyen al árbol actual los **106/106 Apex**, el incremental de **cuatro componentes** o el recorrido ordinario del 18/11/2026. Instalación desde cero y CI remota siguen sin acreditarse.
+
+## Verificación integrada histórica — 18 de noviembre de 2026
+
+Las secciones siguientes conservan resultados y etiquetas de aquella versión desplegada. Las rutas de manifiestos se han actualizado a sus nombres funcionales actuales; no describen nuevos despliegues.
+
 18 de noviembre de 2026. **V1 implementada y preparada para revisión final.** Informe de pendientes implementado y comprobado, recorrido integrado completado y doce criterios relacionados en [ACEPTACION-V1](ACEPTACION-V1.md).
 
 ## Entorno de la verificación
@@ -218,7 +245,7 @@ Evidencia privada excluida de Git: .local/s06-after-transfer-error.json (desplie
 
 Revisión final satisfactoria: 120 archivos públicos UTF-8, 74 XML válidos, 12 scripts PowerShell sin errores de sintaxis, 38 enlaces locales existentes y 110 referencias de manifiestos resueltas sin comodines. Cinco exclusiones comprobadas (.local, .sf, .sfdx, .env y node_modules); búsqueda de identidades privadas y patrones de secretos sin hallazgos. git diff --check correcto. Los avisos LF/CRLF proceden de la configuración Git existente, que se conserva. Las pruebas Apex no se repiten por cambios documentales o formato.
 
-Archivos del cambio: P04Cola/P04Ciclo/P04CicloTest y metadatos; adaptación de P04Autorizacion, P04Caso y fixtures de las tres suites; cola, dos Flows, dos acciones, layout y tres permission sets; manifest/sesion06.xml, Test-Ciclo, adaptación de la demo administrativa anterior; README, AGENTS y documentación de ciclo, modelo, seguridad, garantía, pruebas, alcance y estado.
+Archivos del cambio: P04Cola/P04Ciclo/P04CicloTest y metadatos; adaptación de P04Autorizacion, P04Caso y fixtures de las tres suites; cola, dos Flows, dos acciones, layout y tres permission sets; manifest/ciclo.xml, Test-Ciclo, adaptación de la demo administrativa anterior; README, AGENTS y documentación de ciclo, modelo, seguridad, garantía, pruebas, alcance y estado.
 
 ## Histórico — Evaluación de garantía publicada en 70ecc63
 
@@ -243,7 +270,7 @@ Se decidió atomicidad por llamada (hasta 200 solicitudes). Duplicados se dedupl
 Comando ejecutado, previa comprobación de identidad:
 
 ```powershell
-sf project deploy start --manifest manifest/sesion05.xml --target-org p04-posventa-dev --test-level RunSpecifiedTests --tests P04ModeloTest --tests P04SeguridadTest --tests P04GarantiaTest --wait 3 --json
+sf project deploy start --manifest manifest/garantia.xml --target-org p04-posventa-dev --test-level RunSpecifiedTests --tests P04ModeloTest --tests P04SeguridadTest --tests P04GarantiaTest --wait 3 --json
 ```
 
 Resultado final: **Succeeded, siete componentes, 65 pruebas y cero errores**. Cuatro clases (servicio, adaptador, tests y autorización) y tres permission sets. El primer intento se revirtió por un error de conversión de Id en Apex; se corrigió sin cambiar el contrato ni reducir aserciones. El segundo despliegue ejecutó y superó las tres suites.
@@ -288,7 +315,7 @@ Revisión local final: 106 archivos públicos comprobados como UTF-8 estricto, 6
 
 ### Archivos y procedimiento
 
-Cambios: P04Garantia/P04EvaluarGarantiaAccion/P04GarantiaTest con metadatos API 68; adaptación de P04Autorizacion; acceso a clases en tres conjuntos; manifest/sesion05.xml; Demo-Garantia y Test-Garantia con plantilla Apex de demo; documentación y AGENTS. No hay cambios de campos, reglas de validación, triggers, perfiles o compartición.
+Cambios: P04Garantia/P04EvaluarGarantiaAccion/P04GarantiaTest con metadatos API 68; adaptación de P04Autorizacion; acceso a clases en tres conjuntos; manifest/garantia.xml; Demo-Garantia y Test-Garantia con plantilla Apex de demo; documentación y AGENTS. No hay cambios de campos, reglas de validación, triggers, perfiles o compartición.
 
 ```powershell
 ./scripts/Demo-Garantia.ps1 -ExpectedOrgId '<identificador privado P04 verificado>'
@@ -313,7 +340,7 @@ API 68.0 y alias explícito p04-posventa-dev. Se contrastaron identidad Develope
 - P04Autorizacion separado de P04Integridad; cuatro triggers extendidos. Sin evaluación de garantía ni cambio de las nueve validaciones funcionales.
 - P04SeguridadTest nuevo, más ajuste de dos fixtures Master de P04ModeloTest para preservar su ámbito bajo las concesiones actuales.
 
-Despliegues satisfactorios: compartición 30 componentes; preparación 49; completo manifest/sesion04.xml, **56 componentes, 40 pruebas y cero errores**. El manifiesto incluye objetos padres y sus hijos DX propios ya existentes; 56 no significa 56 componentes nuevos.
+Despliegues satisfactorios: compartición 30 componentes; preparación 49; completo manifest/seguridad.xml, **56 componentes, 40 pruebas y cero errores**. El manifiesto incluye objetos padres y sus hijos DX propios ya existentes; 56 no significa 56 componentes nuevos.
 
 El primer intento de preparación detectó la dependencia de Opportunity, requisitos de layout y orden de compartición, y se revirtió. Las primeras ejecuciones completas detectaron ContactAccessLevel no escribible con herencia de Account y selección implícita de tipo P04 en fixtures. Se corrigieron antes del despliegue final. Para los fixtures Master se usa un administrador aislado sin los tipos concedidos por P04_DemoAdmin, comprobando RecordTypeId null; no se retiraron permisos del administrador real ni se debilitaron aserciones.
 
@@ -378,7 +405,7 @@ Implementación y despliegue acotados a datos ficticios exclusivamente en P04. A
 
 ### Implementación y despliegue
 
-Manifiesto explícito manifest/sesion03.xml, 36 componentes y 11 tipos de metadatos:
+Manifiesto explícito manifest/modelo.xml, 36 componentes y 11 tipos de metadatos:
 
 | Elemento | Cantidad | Resultado |
 | --- | --- | --- |
@@ -442,7 +469,7 @@ Se verifican operaciones secuenciales y lotes, no concurrencia entre transaccion
 
 ### Archivos y revisión local
 
-Modificados: AGENTS, README, PROJECT_BRIEF, ENVIRONMENT y STATUS. Nuevos: DATA_MODEL, TESTING, 36 XML de metadatos, seis fuentes Apex/triggers, manifest/sesion03.xml y cinco archivos de scripts. No cambian sfdx-project.json, .gitignore ni .forceignore; API 68.0 y herramientas se conservan.
+Modificados: AGENTS, README, PROJECT_BRIEF, ENVIRONMENT y STATUS. Nuevos: DATA_MODEL, TESTING, 36 XML de metadatos, seis fuentes Apex/triggers, manifest/modelo.xml y cinco archivos de scripts. No cambian sfdx-project.json, .gitignore ni .forceignore; API 68.0 y herramientas se conservan.
 
 Revisión local sobre los 59 archivos versionables, incluidos los nuevos: 37 XML válidos (36 metadatos y manifiesto), correspondencia exacta de los 36 componentes en 11 tipos, cuatro scripts PowerShell analizados sin errores, 15 enlaces Markdown locales resueltos, 11 exclusiones privadas y cinco rutas versionables comprobadas. Sin caracteres de sustitución, coincidencias con los patrones de datos privados revisados ni espacios finales; git diff --check satisfactorio. Esto no constituye un escaneo exhaustivo de secretos. No se repitió la suite remota tras cambios exclusivamente documentales; el resultado Apex procede del despliegue real indicado arriba. Evidencia local: .local/s03-local-review.json.
 

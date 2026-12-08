@@ -8,7 +8,7 @@ public without sharing class P04Integridad {
     public static void actualizarCasos(List<Case> rows, Map<Id, Case> anteriores) {
         for (Case row : rows) {
             if (anteriores.get(row.Id).RecordTypeId == CASO && row.RecordTypeId != CASO) {
-                row.addError('P04: no se puede retirar un caso del ámbito de posventa.');
+                row.addError('No se puede retirar un caso del ámbito de posventa.');
             }
         }
     }
@@ -18,7 +18,7 @@ public without sharing class P04Integridad {
         for (Asset row : rows) {
             Asset old = anteriores.get(row.Id);
             if (old.RecordTypeId == PRODUCTO && row.RecordTypeId != PRODUCTO) {
-                row.addError('P04: no se puede retirar un producto del ámbito de posventa.');
+                row.addError('No se puede retirar un producto del ámbito de posventa.');
             }
             if (row.AccountId != old.AccountId || row.PurchaseDate != old.PurchaseDate) {
                 cambiados.add(row.Id);
@@ -35,11 +35,11 @@ public without sharing class P04Integridad {
         for (Asset row : rows) {
             if (!primeras.containsKey(row.Id)) continue;
             if (row.AccountId != anteriores.get(row.Id).AccountId) {
-                row.addError('P04: un producto con casos no puede cambiar de cliente.');
+                row.addError('Un producto con casos no puede cambiar de cliente.');
             }
             Date primera = primeras.get(row.Id);
             if (row.PurchaseDate != null && primera != null && row.PurchaseDate > primera) {
-                row.addError('P04: la compra no puede ser posterior a una incidencia existente.');
+                row.addError('La compra no puede ser posterior a una incidencia existente.');
             }
         }
     }
@@ -66,7 +66,7 @@ public without sharing class P04Integridad {
         Set<Id> usados = contactosReferenciados(cambiados);
         for (Contact row : rows) {
             if (usados.contains(row.Id)) {
-                row.addError('P04: un contacto utilizado en posventa no puede cambiar de cliente.');
+                row.addError('Un contacto utilizado en posventa no puede cambiar de cliente.');
             }
         }
     }
@@ -74,7 +74,7 @@ public without sharing class P04Integridad {
     public static void borrarContactos(List<Contact> rows) {
         Set<Id> usados = contactosReferenciados(new Map<Id, Contact>(rows).keySet());
         for (Contact row : rows) {
-            if (usados.contains(row.Id)) row.addError('P04: el contacto tiene referencias de posventa.');
+            if (usados.contains(row.Id)) row.addError('El contacto tiene referencias de posventa.');
         }
     }
 
@@ -86,7 +86,7 @@ public without sharing class P04Integridad {
             WHERE RecordTypeId = :CASO AND AssetId IN :ids WITH SYSTEM_MODE GROUP BY AssetId
         ]) usados.add((Id)r.get('producto'));
         for (Asset row : rows) {
-            if (usados.contains(row.Id)) row.addError('P04: el producto tiene casos de posventa.');
+            if (usados.contains(row.Id)) row.addError('El producto tiene casos de posventa.');
         }
     }
 
@@ -102,7 +102,7 @@ public without sharing class P04Integridad {
             WHERE RecordTypeId = :CASO AND AccountId IN :ids WITH SYSTEM_MODE GROUP BY AccountId
         ]) usados.add((Id)r.get('cliente'));
         for (Account row : rows) {
-            if (usados.contains(row.Id)) row.addError('P04: el cliente tiene referencias de posventa.');
+            if (usados.contains(row.Id)) row.addError('El cliente tiene referencias de posventa.');
         }
     }
 }

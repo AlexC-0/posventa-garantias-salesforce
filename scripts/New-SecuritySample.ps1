@@ -6,4 +6,4 @@ if(-not $j.result.success -or $j.result.logs -notmatch 'P04_SECURITY_SAMPLE=(\{[
 $sample=$Matches[1]|ConvertFrom-Json
 $local=Join-Path (Split-Path $PSScriptRoot -Parent) '.local';[IO.Directory]::CreateDirectory($local)|Out-Null
 [IO.File]::WriteAllText((Join-Path $local 's04-records.json'),($sample|ConvertTo-Json),(New-Object System.Text.UTF8Encoding($false)))
-'Dos casos temporales preparados. Clientes de muestra marcados P04; identificadores solo en .local.'
+'Dos casos temporales preparados. Clientes de muestra habilitados para posventa; identificadores solo en .local.'

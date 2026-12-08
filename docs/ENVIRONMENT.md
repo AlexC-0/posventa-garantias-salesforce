@@ -1,6 +1,8 @@
 # Entorno y preparación
 
-Este documento registra las comprobaciones iniciales del entorno, anteriores a la implementación funcional. Los despliegues y pruebas posteriores están en [STATUS](STATUS.md), [DATA_MODEL](DATA_MODEL.md) y [TESTING](TESTING.md); las afirmaciones históricas de ausencia de componentes no describen ya el estado actual.
+Situación actual (08/12/2026): solo hay una Developer Edition compartida con otros proyectos. Este mantenimiento se limita a archivos y ejecuciones locales; no se ha comprobado ni modificado el destino remoto. El alias histórico no acredita identidad ni aislamiento. No crear otra org ni aplicar configuraciones completas de CaseStatus, Admin o compartición al entorno compartido.
+
+Las secciones siguientes registran las comprobaciones históricas del 17–18/11/2026, anteriores a la implementación funcional. Las referencias a una org dedicada, licencias y permisos describen esas lecturas y no el estado remoto actual. Los despliegues y pruebas posteriores están en [STATUS](STATUS.md), [DATA_MODEL](DATA_MODEL.md) y [TESTING](TESTING.md); las afirmaciones históricas de ausencia de componentes no describen ya el estado actual.
 
 Fecha de cierre: 18 de noviembre de 2026. **Preparación completada dentro del alcance acordado.** La evidencia local y la inspección remota permiten comenzar el diseño del modelo; no acreditan todavía una aplicación, pruebas funcionales ni un despliegue.
 
@@ -10,7 +12,7 @@ Proyecto: `C:\Users\kaosk\source\repos\posventa-garantias-salesforce`.
 
 - Herramientas conservadas: Salesforce CLI 2.158.7, Node v24.13.0, VS Code 1.146.0 y extensiones Core/Apex/LWC 68.10.0. JDK Temurin 21.0.13+9 operativo; Java predeterminado 1.8.0_503 conservado. No se reinstalaron ni cambiaron configuraciones globales en este cierre.
 - Apex/JDK: proceso Java de la ventana de P04 vinculado al JDK 21 local, activación por sfdx-project.json y carga/indexación inicial completadas a las 15:21:47. Workspace vacío: cero archivos Apex, objetos personalizados o archivos con error. No se probó autocompletado interactivo ni compilación remota.
-- Organización nueva P04 Posventa Garantías: Playground dedicado, Developer Edition, IsSandbox=false. Identificador coincidente entre Trailhead, Setup, resultado de autenticación y consulta Organization. No se reutiliza el Playground anterior.
+- Organización entonces denominada P04 Posventa Garantías: Playground dedicado, Developer Edition, IsSandbox=false. Identificador coincidente entre Trailhead, Setup, resultado de autenticación y consulta Organization. No se reutiliza el Playground anterior.
 - Autenticación web oficial completada con salida 0 y alias p04-posventa-dev. Usuario activo, perfil System Administrator, licencia Salesforce. target-org y target-dev-hub permanecen sin configurar; todas las operaciones remotas usan destino explícito. No se publican identificadores personales, dominios privados ni archivos de autenticación.
 - API 68.0 compatible. GET /services/data/ devuelve 68.0 como Winter '27 y también como Latest Release; basta que exista una coincidencia. Metadata API y REST v68.0 responden correctamente. sourceApiVersion conserva 68.0: deja de ser provisional sin cambiar el JSON.
 
@@ -60,7 +62,7 @@ Los restantes son una instantánea anterior a terminar las comprobaciones, no un
 
 Autenticación web oficial completada con salida 0 y correspondencia de organización confirmada. Dos intentos anteriores caducaron con AuthTimeoutError. El nombre de usuario de Salesforce se contrastó con la organización dedicada; no debe confundirse con el correo receptor. Contraseña y MFA se gestionan exclusivamente en el navegador oficial. Gmail queda fuera del acceso autorizado.
 
-Si es necesario renovar la autenticación, comprobar primero la identidad del destino y que el alias esté libre o corresponda a P04:
+Procedimiento histórico de autenticación; no ejecutarlo durante el mantenimiento local. En un encargo posterior autorizado, comprobar primero identidad del destino y del administrador y que el alias esté libre o corresponda a la organización prevista:
 
 ```powershell
 sf org login web --alias p04-posventa-dev --instance-url https://login.salesforce.com

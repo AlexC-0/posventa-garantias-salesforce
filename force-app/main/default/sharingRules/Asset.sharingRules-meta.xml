@@ -3,14 +3,14 @@
     <sharingCriteriaRules>
         <fullName>P04_Agentes</fullName>
         <accessLevel>Read</accessLevel>
-        <label>P04 Agentes</label>
+        <label>Agentes de posventa</label>
         <sharedTo><group>P04_Agentes</group></sharedTo>
         <criteriaItems><field>RecordTypeId</field><operation>equals</operation><value>Producto de posventa</value></criteriaItems>
     </sharingCriteriaRules>
     <sharingCriteriaRules>
         <fullName>P04_Responsables</fullName>
         <accessLevel>Edit</accessLevel>
-        <label>P04 Responsables</label>
+        <label>Responsables de posventa</label>
         <sharedTo><group>P04_Responsables</group></sharedTo>
         <criteriaItems><field>RecordTypeId</field><operation>equals</operation><value>Producto de posventa</value></criteriaItems>
     </sharingCriteriaRules>

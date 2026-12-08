@@ -56,8 +56,8 @@
         </rules>
     </decisions>
     <description>Petición explícita en contexto de usuario. El servicio autoriza y escribe solo sus siete campos. Sin DML desde Flow.</description>
-    <interviewLabel>P04 evaluación {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>P04 Evaluar garantía</label>
+    <interviewLabel>Evaluación de garantía {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Evaluar garantía</label>
     <processType>Flow</processType>
     <runInMode>DefaultMode</runInMode>
     <screens>
@@ -122,7 +122,7 @@
         <allowPause>false</allowPause>
         <fields>
             <name>ErrorSeguro</name>
-            <fieldText>&lt;p&gt;P04: no se pudo confirmar la evaluación. Cierre la acción, revise el caso y reintente.&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;No se pudo confirmar la evaluación. Cierre la acción, revise el caso y reintente.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>true</showFooter>

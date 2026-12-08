@@ -1,15 +1,17 @@
 # Comprobaciones de V1
 
-Base de la verificación integrada: fae9fbe más el incremento del informe; destino exclusivo p04-posventa-dev, API 68.0. La [matriz de aceptación](ACEPTACION-V1.md) relaciona los doce criterios con pruebas y demostraciones. [STATUS](STATUS.md) contiene los resultados actuales y la restauración.
+Este documento conserva procedimientos y resultados históricos del 18/11/2026. La única org disponible actualmente es compartida: no ejecutar aquí autenticación, despliegues, scripts remotos de pruebas, altas ni limpiezas. Los comandos remotos siguientes son referencias históricas y requieren otro encargo específico y verificación de identidad/impacto. No crear usuarios ni otra org.
 
-## Ejecución real sobre la versión final
+Base de la verificación integrada histórica: fae9fbe más el incremento del informe; destino exclusivo p04-posventa-dev, API 68.0. La [matriz de aceptación](ACEPTACION-V1.md) relaciona los doce criterios con pruebas y demostraciones. [STATUS](STATUS.md) contiene los resultados actuales y la restauración.
 
-- Despliegue incremental `manifest/sesion08.xml`: cuatro componentes, Succeeded, cero errores. Solo informe, carpeta, aplicación y permiso; sin cambios Apex, Flow ni LWC.
+## Ejecución histórica sobre la versión final del 18/11/2026
+
+- Despliegue incremental `manifest/informe.xml`: cuatro componentes, Succeeded, cero errores. Solo informe, carpeta, aplicación y permiso; sin cambios Apex, Flow ni LWC.
 - Cinco suites **secuenciales**, mediante `sf apex run test --class-names <suite> --synchronous --code-coverage --target-org p04-posventa-dev --json`: P04ModeloTest 20/20, P04SeguridadTest 20/20, P04GarantiaTest 25/25, P04CicloTest 28/28 y P04ConsultaCasoTest 13/13; total **106/106**.
 - `npm run test:lwc -- --json --outputFile=.local/s08-jest.json`: **23/23**. No se repitieron instalaciones, auditorías de dependencias ni mediciones de cobertura frontend; las cifras de la consulta LWC que siguen son históricas.
 - Conversión local `sf project convert source --manifest manifest/v1.xml --output-dir .local/s08-v1-package --json`: satisfactoria, 73 miembros explícitos. No equivale a una instalación limpia ni a un despliegue completo ejecutado.
 
-Para repetir: comprobar destino y ejecutar `scripts/Test-Consulta.ps1 -ExpectedOrgId '<identificador privado P04 verificado>'`, seguido de `npm run test:lwc`. Conservar la ejecución secuencial: los fixtures de grupos de cola comparten registros. No modificar ajustes globales para ejecutar en paralelo.
+Solo en un encargo remoto específico: comprobar destino e impacto y ejecutar `scripts/Test-Consulta.ps1 -ExpectedOrgId '<identificador privado P04 verificado>'`, seguido de `npm run test:lwc`. Conservar la ejecución secuencial: los fixtures de grupos de cola comparten registros. No modificar ajustes globales para ejecutar en paralelo.
 
 ## Salesforce real
 
@@ -43,7 +45,7 @@ Ejecutados realmente npm ci, pruebas con cobertura, npm ls --all y auditoría: 2
 Manifiesto incremental de ocho componentes; requiere modelo, seguridad, garantía y ciclo presentes. Comando para repetir el despliegue con todas las suites:
 
 ```powershell
-sf project deploy start --manifest manifest/sesion07.xml --target-org p04-posventa-dev --test-level RunSpecifiedTests --tests P04ModeloTest --tests P04SeguridadTest --tests P04GarantiaTest --tests P04CicloTest --tests P04ConsultaCasoTest --wait 5 --json
+sf project deploy start --manifest manifest/consulta.xml --target-org p04-posventa-dev --test-level RunSpecifiedTests --tests P04ModeloTest --tests P04SeguridadTest --tests P04GarantiaTest --tests P04CicloTest --tests P04ConsultaCasoTest --wait 5 --json
 ```
 
 Despliegue satisfactorio real: ocho componentes con las 13 pruebas nuevas, cero errores. Ajuste final de FlexiPage: un componente, Succeeded, sin cambios Apex. Regresión posterior sobre el código final ejecutada de forma secuencial: 20 modelo + 20 seguridad + 25 garantía + 28 ciclo + 13 consulta = **106/106**. No se atribuyen los 106 a un despliegue único que solo ejecutó la suite nueva.
@@ -88,7 +90,7 @@ Base publicada 70ecc63; destino exclusivo p04-posventa-dev, API 68.0. Leer [CICL
 El manifiesto final contiene 17 componentes distintos y presupone modelo, seguridad y garantía ya desplegados. Comando reproducible:
 
 ```powershell
-sf project deploy start --manifest manifest/sesion06.xml --target-org p04-posventa-dev --test-level RunSpecifiedTests --tests P04ModeloTest --tests P04SeguridadTest --tests P04GarantiaTest --tests P04CicloTest --wait 5 --json
+sf project deploy start --manifest manifest/ciclo.xml --target-org p04-posventa-dev --test-level RunSpecifiedTests --tests P04ModeloTest --tests P04SeguridadTest --tests P04GarantiaTest --tests P04CicloTest --wait 5 --json
 ```
 
 Para ejecutar solo la regresión sobre la versión desplegada:
@@ -127,7 +129,7 @@ Cobertura del despliegue: P04Cola 21/21, P04Ciclo 38/38, P04Caso 3/3, P04Autoriz
 
 Un único usuario existente con escenario Agente y un Case temporal: creación estándar → cola → toma propia → En curso → evaluación desde Screen Flow → Pendiente de información → rechazo de cierre incompleto → cierre válido → rechazo de reapertura → CASO_CERRADO al reevaluar. Se verificaron propietario, estados, resolución y siete campos persistidos; creador/autor de escrituras corresponden al usuario ordinario. Las consultas de contraste fueron administrativas.
 
-Repetición detallada, incluida presentación del Flow en Feed/Create new..., en CICLO. Los nombres de ejemplo llevan prefijo P04 S06 TEMP. Identificar el temporal antes de eliminarlo; no tocar los dos casos originales. Para preparar y restaurar el usuario:
+Repetición detallada, incluida presentación del Flow en Feed/Create new..., en CICLO. Usar asuntos como «Atasco de papel: prueba de ciclo (ficticio)» e identificar cada temporal por su ID privado. El prefijo histórico del ciclo se conserva solo en evidencias anteriores. Identificar el temporal antes de eliminarlo; no tocar los dos casos originales. Para preparar y restaurar el usuario:
 
 ```powershell
 ./scripts/Set-SecurityScenario.ps1 -ExpectedOrgId '<P04 verificada>' -ExpectedUserId '<usuario de prueba existente>' -Scenario Agente
@@ -149,7 +151,7 @@ Base publicada 4cfaf0b, exclusivamente organización P04. Leer GARANTIA para con
 ### Despliegue y regresión ejecutados
 
 ```powershell
-sf project deploy start --manifest manifest/sesion05.xml --target-org p04-posventa-dev --test-level RunSpecifiedTests --tests P04ModeloTest --tests P04SeguridadTest --tests P04GarantiaTest --wait 3 --json
+sf project deploy start --manifest manifest/garantia.xml --target-org p04-posventa-dev --test-level RunSpecifiedTests --tests P04ModeloTest --tests P04SeguridadTest --tests P04GarantiaTest --wait 3 --json
 ```
 
 Succeeded: siete componentes (servicio, adaptador, test, autorización y tres permission sets), 65 pruebas y cero errores. Un primer intento se revirtió por una conversión de Id que ocultaba el nombre del tipo en Apex; la corrección se desplegó con las tres suites completas. No se modificaron aserciones ni clases de tests anteriores.
@@ -200,9 +202,9 @@ Antes de repetir, revisar diferencias remotas y conservar cualquier cambio poste
 Orden ejecutado: compartición primero; preparación de permisos/grupos; despliegue completo con ambas clases de tests. Esperar a que termine cada despliegue y el recálculo antes de interpretar acceso. Salesforce exigió Opportunity Private como dependencia de Account Private.
 
 ```powershell
-sf project deploy start --manifest manifest/sesion04-comparticion.xml --target-org p04-posventa-dev --test-level NoTestRun --wait 3 --json
-sf project deploy start --manifest manifest/sesion04-preparacion.xml --target-org p04-posventa-dev --test-level NoTestRun --wait 3 --json
-sf project deploy start --manifest manifest/sesion04.xml --target-org p04-posventa-dev --test-level RunSpecifiedTests --tests P04ModeloTest --tests P04SeguridadTest --wait 3 --json
+sf project deploy start --manifest manifest/seguridad-comparticion.xml --target-org p04-posventa-dev --test-level NoTestRun --wait 3 --json
+sf project deploy start --manifest manifest/seguridad-configuracion.xml --target-org p04-posventa-dev --test-level NoTestRun --wait 3 --json
+sf project deploy start --manifest manifest/seguridad.xml --target-org p04-posventa-dev --test-level RunSpecifiedTests --tests P04ModeloTest --tests P04SeguridadTest --wait 3 --json
 ```
 
 Resultado real final: Succeeded, 56 componentes, 40 pruebas, cero errores. Preparación previa: 30 componentes de compartición y 49 de permisos/configuración. Los intentos fallidos por dependencias y fixtures se revirtieron; no son despliegues satisfactorios. No se repitieron suites tras documentación o codificación PowerShell.
@@ -228,7 +230,7 @@ Para probar propiedad, asignar administrativamente el primer caso temporal al us
 Secuencia UI:
 
 1. Entrar como usuario ordinario mediante Login As autorizado y comprobar su identidad. Registrar el valor previo de Login Access Policies; si se habilita para la prueba, restaurarlo al final. No leer ni establecer contraseñas.
-2. Agente: abrir caso temporal propio, editar asunto y guardar; consultar producto sin edición de compra/garantía; abrir por URL un caso P04 de otro propietario, que debe denegarse sin asunto.
+2. Agente: abrir caso temporal propio, editar asunto conservando el prefijo «Prueba de acceso: » (el histórico utilizaba su marcador anterior) y guardar; consultar producto sin edición de compra/garantía; abrir por URL un caso P04 de otro propietario, que debe denegarse sin asunto. La limpieza contrasta ese marcador junto con los IDs exactos y las relaciones, por lo que admite el seguimiento sin buscar registros para borrar por su asunto.
 3. Retirar concesiones del agente, aplicar responsable y renovar contexto. Corregir temporalmente garantía con fecha válida; verificar persistencia y restaurar el valor original. Reasignar el segundo caso temporal al integrante activo del equipo, con Send notification email desactivado.
 4. Retirar conjuntos y grupos; comprobar en servidor cero acceso, incluso manteniendo la propiedad. Recargar/acceder por URL al caso propio en el navegador ordinario: denegación efectiva.
 5. Salir del usuario, eliminar solo temporales con Remove-SecuritySample y restaurar la política administrativa. Comprobar ocho registros originales, garantía original y usuario mínimo.
@@ -270,14 +272,14 @@ Usar únicamente la organización P04 identificada, alias p04-posventa-dev, API 
 
 ### Despliegue acotado
 
-manifest/sesion03.xml enumera 36 componentes, sin comodines ni destructivos: 12 campos, nueve validaciones, dos tipos de registro, un proceso de soporte, CaseStatus, dos layouts, una aplicación, un permiso administrativo, asignaciones de layout Admin, dos clases y cuatro triggers.
+manifest/modelo.xml enumera 36 componentes, sin comodines ni destructivos: 12 campos, nueve validaciones, dos tipos de registro, un proceso de soporte, CaseStatus, dos layouts, una aplicación, un permiso administrativo, asignaciones de layout Admin, dos clases y cuatro triggers.
 
 CaseStatus conserva los cuatro valores originales New/Working/Escalated/Closed y añade cuatro P04. Antes de repetir un despliegue, contrastar el estado actual: si alguien ha añadido o modificado valores fuera de este paquete, reconciliarlos expresamente antes de enviar el archivo. No desactivar valores ajenos. El perfil contiene solo dos asignaciones de layout por tipo P04, no permisos generales ni asignaciones master.
 
 ```powershell
 sf data query --target-org p04-posventa-dev --query 'SELECT Id, OrganizationType FROM Organization' --json
 sf project deploy start --metadata StandardValueSet:CaseStatus --target-org p04-posventa-dev --test-level NoTestRun --wait 2 --json
-sf project deploy start --manifest manifest/sesion03.xml --target-org p04-posventa-dev --test-level RunSpecifiedTests --tests P04ModeloTest --wait 2 --json
+sf project deploy start --manifest manifest/modelo.xml --target-org p04-posventa-dev --test-level RunSpecifiedTests --tests P04ModeloTest --wait 2 --json
 ```
 
 Comprobar el identificador contra el destino conocido antes de escribir, sin copiarlo a Git. Si un despliegue sigue en curso, consultar su identificador con project deploy report, no iniciar otro. Un despliegue completo fallido revierte sus cambios; los pasos anteriores ya completados permanecen. La vista previa de CLI no está disponible aquí por ausencia de source tracking; revisar manifiesto, XML y dependencias antes del envío.
@@ -326,13 +328,13 @@ sf org assign permset --name P04_DemoAdmin --target-org p04-posventa-dev --json
 ./scripts/Test-Api.ps1 -ExpectedOrgId '<identificador P04 verificado>'
 ```
 
-La muestra deja ocho registros: dos clientes, dos contactos sin datos de comunicación, dos productos y dos casos. AccountNumber P04-S03-DEMO-A/B permite encontrarlos. Un producto tiene garantía completa y el otro incompleta; ambos casos siguen sin evaluar. Si la muestra ya existe, el script se detiene sin duplicarla ni modificarla. Sus identificadores solo se guardan en .local/s03-demo.json, ignorado. Conservar la muestra original para demostraciones y comprobaciones posteriores.
+La muestra deja ocho registros: dos clientes, dos contactos sin datos de comunicación, dos productos y dos casos. Las claves AccountNumber de compatibilidad permiten encontrarlos; se conservan para evitar duplicados. Los nombres visibles son Taller Norte/Sur (ficticio), Impresora N1/S1 (ficticia) y asuntos descriptivos de la incidencia. Un producto tiene garantía completa y el otro incompleta; ambos casos siguen sin evaluar. Si la muestra ya existe, el script se detiene sin duplicarla ni modificarla. Sus identificadores solo se guardan en .local/s03-demo.json, ignorado. Conservar la muestra original para demostraciones y comprobaciones posteriores.
 
 Test-Api crea un caso temporal y verifica creación, edición, rechazo de fecha futura, rechazo de contacto de otro cliente y consulta de valores conservados. Finalmente elimina únicamente los identificadores devueltos por sus propias creaciones; no elimina la muestra ni registros ajenos. La fecha futura usa UTC+2 días, que supera el día local actual de cualquier zona; la prueba del límite exacto del día se realiza en Apex. Una eliminación ordinaria puede dejar un registro temporal en papelera; no ejecutar purgas globales.
 
 ### Interfaz estándar
 
-Abrir la aplicación P04 Posventa. Consultar el cliente/contacto, el producto y el caso de muestra. En producto: comprobar cliente, contacto, compra y fechas de garantía. En caso: comprobar relaciones, incidencia, estado y evaluación vacía; editar asunto y guardar. Confirmar por API la persistencia. Verificar que el layout propio corresponde solo al tipo P04 y que las asignaciones master originales se conservan.
+Abrir la aplicación Posventa y garantías. Consultar el cliente/contacto, el producto y el caso de muestra. En producto: comprobar cliente, contacto, compra y fechas de garantía. En caso: comprobar relaciones, incidencia, estado y evaluación vacía; editar asunto y guardar. Confirmar por API la persistencia. Verificar que el layout propio corresponde solo al tipo P04 y que las asignaciones master originales se conservan.
 
 Registrar resultados reales en STATUS, incluidos despliegue, pruebas Apex/API, consulta/edición UI y datos residuales. Una prueba administrativa no acredita acceso de agente, responsable o usuario sin permisos. La comprobación de seguridad por función se realizó después, reutilizando la segunda plaza Salesforce.
 ### Resultado ejecutado

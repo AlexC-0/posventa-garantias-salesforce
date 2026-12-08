@@ -1,5 +1,7 @@
 # Ciclo de atención posventa
 
+Procedimiento para un encargo remoto específico, previa comprobación de identidad e impacto en la org compartida. Durante el mantenimiento local no se ejecuta ni se alteran datos o permisos. Las etiquetas nuevas descritas aquí están pendientes de despliegue acotado y comprobación real.
+
 La [consulta LWC](CONSULTA.md) presenta datos de solo lectura sin nuevos campos ni cambios en las reglas de garantía/ciclo. Lecturas USER_MODE, hasta cinco relacionados visibles y actualización explícita; resultados actuales en STATUS.
 
 El recorrido ordinario usa Case, la cola `P04_Entrada`, acciones estándar y la acción **Evaluar garantía**. El ciclo no realiza comunicaciones ni duplica el cálculo de cobertura; el LWC complementa la ficha con consulta de datos. Los resultados ejecutados se registran en [STATUS](STATUS.md); este documento describe el contrato.
@@ -39,15 +41,15 @@ El servicio conserva lecturas USER_MODE, autorización por registro y su escritu
 
 En la ficha Case de esta organización, Evaluar garantía aparece en el publicador de Feed. Si está contraído, seleccionar la pestaña y pulsar **Create new...** para desplegar su pantalla; después **Evaluar y guardar**. Finish termina la acción. Es presentación estándar de Salesforce, sin componente propio.
 
-El cierre se ofrece con **Cerrar caso P04**, QuickAction estándar Update `Case.CloseCaseLightning_P04`. Propone Status=P04_Cerrado y recoge resolución/explicación; P04Ciclo vuelve a validarlo todo. El prefijo CloseCaseLightning permite la presentación específica de cierre en Lightning. Se evita modificar el ajuste general de soporte que oculta estados cerrados en la edición normal. La acción solo se añade al layout P04. Referencia: [acción estándar de cierre](https://help.salesforce.com/s/articleView?id=service.cases_set_up_lex_close_case.htm&language=en_US&type=5).
+El cierre se ofrece con **Cerrar caso de posventa**, QuickAction estándar Update `Case.CloseCaseLightning_P04`. Propone Status=P04_Cerrado y recoge resolución/explicación; P04Ciclo vuelve a validarlo todo. El prefijo CloseCaseLightning permite la presentación específica de cierre en Lightning. Se evita modificar el ajuste general de soporte que oculta estados cerrados en la edición normal. La acción solo se añade al layout P04. Referencia: [acción estándar de cierre](https://help.salesforce.com/s/articleView?id=service.cases_set_up_lex_close_case.htm&language=en_US&type=5).
 
 ## Demostración reproducible
 
 1. Confirmar organización dedicada y usuario reutilizable; aplicar escenario Agente con Set-SecurityScenario. Renovar sesión. No crear usuarios.
-2. Desde P04 Posventa, crear un caso ficticio con prefijo **P04 S06 TEMP**, cliente/contacto/producto originales relacionados, incidencia válida y Nuevo. Comprobar propietario P04 Entrada posventa.
+2. Desde Posventa y garantías, crear un caso ficticio con asunto **Atasco de papel: prueba de ciclo (ficticio)**, cliente/contacto/producto originales relacionados, incidencia válida y Nuevo. Comprobar propietario Entrada de posventa.
 3. Tomarlo mediante la acción estándar de propietario o desde la vista de cola. Editar a En curso y comprobar que conserva propietario individual.
 4. Ejecutar Evaluar garantía y comprobar confirmación y siete campos persistidos. Pasar a Pendiente de información y volver a En curso si procede.
-5. Usar Cerrar caso P04 e intentar guardar sin resolución/explicación: debe rechazarse. Completar ambos y cerrar. Intentar reapertura desde Editar y evaluación desde el Flow: deben rechazarse sin cambiar la instantánea. El detalle del rechazo de edición puede estar dentro del aviso Error del formulario.
+5. Usar Cerrar caso de posventa e intentar guardar sin resolución/explicación: debe rechazarse. Completar ambos y cerrar. Intentar reapertura desde Editar y evaluación desde el Flow: deben rechazarse sin cambiar la instantánea. El detalle del rechazo de edición puede estar dentro del aviso Error del formulario.
 6. Contrastar las escrituras con lectura administrativa, distinguiendo ambas identidades. Reasignación entre dos agentes y revocaciones también se prueban con usuarios Apex aislados, sin licencias persistentes adicionales.
 7. Eliminar únicamente los temporales identificados, volver a Ninguno, comprobar ocho originales y restaurar Login Access Policies si se utilizó Login As.
 

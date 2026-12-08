@@ -2,9 +2,9 @@
 
 **V1 implementada y preparada para revisión final.** Los doce criterios siguientes están satisfechos dentro de los límites indicados.
 
-Las evidencias corresponden al árbol desplegado de V1, con base de consulta fae9fbe e informe incorporado después; no son resultados de CI. Resultados finales y restauración en [STATUS](STATUS.md).
+Las evidencias corresponden a la verificación histórica del 18/11/2026 y al árbol entonces desplegado de V1, con base de consulta fae9fbe e informe incorporado después; no son resultados de CI. Resultados finales y restauración en [STATUS](STATUS.md).
 
-Las cinco suites Apex de esta verificación han pasado secuencialmente: Modelo 20, Seguridad 20, Garantía 25, Ciclo 28 y Consulta 13, **106/106**. Jest: **23/23**. Apex usa usuarios aislados y USER_MODE cuando prueba permisos; no equivale a una sesión REST ordinaria. Las demostraciones anteriores se identifican como históricas.
+Las cinco suites Apex de aquella verificación pasaron secuencialmente: Modelo 20, Seguridad 20, Garantía 25, Ciclo 28 y Consulta 13, **106/106**. Jest: **23/23**. Apex usa usuarios aislados y USER_MODE cuando prueba permisos; no equivale a una sesión REST ordinaria. Las demostraciones anteriores se identifican como históricas. Esta matriz no acredita las nuevas etiquetas ni los scripts modificados localmente; su ejecución real queda pendiente de un encargo específico y un destino verificado.
 
 | Criterio del brief | Implementación | Evidencia concreta | Resultado y límite |
 | --- | --- | --- | --- |

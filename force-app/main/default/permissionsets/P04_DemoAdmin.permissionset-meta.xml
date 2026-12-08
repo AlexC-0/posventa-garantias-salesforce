@@ -90,7 +90,7 @@
         <enabled>true</enabled>
         <flow>P04_EvaluarGarantia</flow>
     </flowAccesses>
-    <label>P04 Demostración administrativa</label>
+    <label>Demostración administrativa de posventa</label>
     <recordTypeVisibilities>
         <recordType>Asset.P04_Producto</recordType>
         <visible>true</visible>

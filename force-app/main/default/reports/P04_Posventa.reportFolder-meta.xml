@@ -2,5 +2,5 @@
 <ReportFolder xmlns="http://soap.sforce.com/2006/04/metadata">
     <accessType>Shared</accessType>
     <folderShares><accessLevel>View</accessLevel><sharedTo>P04_Responsables</sharedTo><sharedToType>Group</sharedToType></folderShares>
-    <name>P04 Posventa</name>
+    <name>Informes de posventa</name>
 </ReportFolder>

@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='utf-8'?>
 <QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description>Cierre P04 mediante actualización estándar; las condiciones se comprueban en servidor.</description>
+    <description>Cierre de posventa mediante actualización estándar; las condiciones se comprueban en servidor.</description>
     <fieldOverrides>
         <field>Status</field>
         <literalValue>P04_Cerrado</literalValue>
     </fieldOverrides>
-    <label>Cerrar caso P04</label>
+    <label>Cerrar caso de posventa</label>
     <optionsCreateFeedItem>false</optionsCreateFeedItem>
     <quickActionLayout>
         <layoutSectionStyle>TwoColumnsLeftToRight</layoutSectionStyle>

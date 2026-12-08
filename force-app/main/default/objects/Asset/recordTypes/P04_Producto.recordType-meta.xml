@@ -2,7 +2,7 @@
 <RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>P04_Producto</fullName>
     <active>true</active>
-    <description>Registros del Proyecto 04; no convierte datos existentes.</description>
+    <description>Registros de posventa; no convierte datos existentes.</description>
     <label>Producto de posventa</label>
     <picklistValues>
         <picklist>Status</picklist>

@@ -1,6 +1,8 @@
 # Consulta de posventa en la ficha del caso
 
-`p04ConsultaCaso` presenta datos de lectura dentro de **P04 Posventa → caso P04**, en la página propia `P04_Caso`. La asignación se versiona en CustomApplication, para el tipo `Case.P04_Posventa`, perfil ordinario `P04_Minimo` y perfil administrativo, escritorio/Large. No sustituye la página general de Case ni páginas de otras aplicaciones. La ficha conserva cabecera de acciones, detalles y publicador estándar; evaluación, propietario y cierre siguen usando las acciones del ciclo.
+Procedimiento para un encargo remoto específico, previa comprobación de identidad e impacto en la org compartida. Durante el mantenimiento local no se ejecuta ni se alteran datos o permisos. Las etiquetas nuevas descritas aquí están pendientes de despliegue acotado y comprobación real.
+
+`p04ConsultaCaso` presenta datos de lectura dentro de **Posventa y garantías → caso P04**, en la página propia `P04_Caso`. La asignación se versiona en CustomApplication, para el tipo `Case.P04_Posventa`, perfil ordinario `P04_Minimo` y perfil administrativo, escritorio/Large. No sustituye la página general de Case ni páginas de otras aplicaciones. La ficha conserva cabecera de acciones, detalles y publicador estándar; evaluación, propietario y cierre siguen usando las acciones del ciclo.
 
 ## Qué muestra
 
@@ -35,7 +37,7 @@ Usa Lightning Card, Button, Spinner, Formatted Text y Formatted Date Time, títu
 ## Demostración reproducible
 
 1. Confirmar organización dedicada y usuario reutilizable. Aplicar escenario Agente temporal. Si se usa Login As, registrar y restaurar su valor previo.
-2. Preparar administrativamente un Asset ficticio y tres casos `P04 S07 TEMP`: principal y relacionado para el usuario ordinario; tercero reservado al administrador. Usar cliente/contacto originales como referencias, sin editarlos. Desactivar notificaciones de correo. Registrar IDs de los temporales solo en .local.
+2. Preparar administrativamente un Asset ficticio y tres casos con asuntos descriptivos de consulta y marca «(ficticio)»: principal y relacionado para el usuario ordinario; tercero reservado al administrador. Usar cliente/contacto originales como referencias, sin editarlos. Desactivar notificaciones de correo. Registrar IDs de los temporales solo en .local.
 3. Entrar con identidad ordinaria y aplicación P04. Abrir el principal: producto/fechas actuales, Sin evaluar y únicamente el relacionado accesible. Abrir el relacionado por su número y comprobar navegación.
 4. Volver al principal, ejecutar Evaluar garantía desde el publicador existente y pulsar Actualizar en el panel. Contrastar la instantánea persistida mediante lectura administrativa, diferenciando las identidades.
 5. Cambiar solo una fecha del Asset temporal administrativamente. Actualizar: los datos actuales cambian, la instantánea permanece y el abierto avisa de reevaluación. El panel no evalúa al consultar.

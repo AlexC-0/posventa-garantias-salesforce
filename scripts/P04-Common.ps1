@@ -16,6 +16,6 @@ function Assert-P04Target {
     $j = Invoke-P04Sf -Arguments @('data','query','--target-org','p04-posventa-dev','--query','SELECT Id, OrganizationType FROM Organization')
     $org = @($j.result.records)[0]
     if ($org.Id.Substring(0,15) -cne $ExpectedOrgId.Substring(0,15) -or $org.OrganizationType -ne 'Developer Edition') {
-        throw 'Destino distinto del P04 verificado. No se realizará ninguna escritura.'
+        throw 'Destino distinto de la organización verificada. No se realizará ninguna escritura.'
     }
 }

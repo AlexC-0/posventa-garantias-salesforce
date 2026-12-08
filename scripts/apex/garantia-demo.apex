@@ -1,17 +1,17 @@
 // Demostración administrativa, no prueba de identidad ordinaria. Solo dos registros propios, revertidos.
-System.assert(FeatureManagement.checkPermission('P04_Administrar'),'P04: falta permiso administrativo.');
+System.assert(FeatureManagement.checkPermission('P04_Administrar'),'Falta permiso administrativo.');
 Account client=[SELECT Id FROM Account WHERE AccountNumber='P04-S03-DEMO-A' AND P04_Posventa__c=true WITH USER_MODE];
 Contact contact=[SELECT Id FROM Contact WHERE AccountId=:client.Id WITH USER_MODE LIMIT 1];
 // El ciclo de atención exige propietario ordinario habilitado para el cierre.
 Id ordinary=[SELECT Id FROM User WHERE Alias='p04test' AND Profile.Name='P04_Minimo' AND IsActive=true WITH USER_MODE].Id;
-System.assert(P04Cola.habilitados(new Set<Id>{ordinary}).contains(ordinary),'P04: prepare antes el escenario Agente del usuario reutilizable y restáurelo al terminar.');
+System.assert(P04Cola.habilitados(new Set<Id>{ordinary}).contains(ordinary),'Prepare antes el escenario Agente del usuario reutilizable y restáurelo al terminar.');
 Savepoint point=Database.setSavepoint();
 Id temporaryCase,temporaryAsset;
 try{
-    Asset product=new Asset(Name='P04 S05 TEMP producto',AccountId=client.Id,ContactId=contact.Id,RecordTypeId=P04Integridad.PRODUCTO,
+    Asset product=new Asset(Name='Impresora de prueba de garantía (ficticia)',AccountId=client.Id,ContactId=contact.Id,RecordTypeId=P04Integridad.PRODUCTO,
         PurchaseDate=Date.today().addDays(-30),P04_InicioGarantia__c=Date.today().addDays(-10),P04_FinGarantia__c=Date.today().addDays(10));
     insert as user product;temporaryAsset=product.Id;
-    Case issue=new Case(Subject='P04 S05 TEMP caso',AccountId=client.Id,ContactId=contact.Id,AssetId=product.Id,RecordTypeId=P04Integridad.CASO,
+    Case issue=new Case(Subject='Impresión irregular: prueba de garantía (ficticio)',AccountId=client.Id,ContactId=contact.Id,AssetId=product.Id,RecordTypeId=P04Integridad.CASO,
         OwnerId=ordinary,Status='P04_Nuevo',Origin='Web',P04_FechaIncidencia__c=Date.today().addDays(-1));
     Database.DMLOptions options=new Database.DMLOptions();options.EmailHeader.triggerUserEmail=false;options.EmailHeader.triggerAutoResponseEmail=false;options.EmailHeader.triggerOtherEmail=false;issue.setOptions(options);
     insert as user issue;temporaryCase=issue.Id;

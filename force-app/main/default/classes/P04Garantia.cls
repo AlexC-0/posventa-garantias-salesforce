@@ -15,9 +15,9 @@ public with sharing class P04Garantia {
     private static Resultado respuesta(String codigo,String mensaje){
         Resultado r=new Resultado();r.correcto=false;r.codigo=codigo;r.mensaje=mensaje;return r;
     }
-    private static Resultado denegada(){return respuesta('NO_AUTORIZADO','P04: caso no disponible para esta operación.');}
+    private static Resultado denegada(){return respuesta('NO_AUTORIZADO','Caso no disponible para esta operación.');}
     private static List<Resultado> abortar(List<Resultado> rows){
-        for(Integer i=0;i<rows.size();i++)if(rows[i]==null||rows[i].correcto)rows[i]=respuesta('LOTE_RECHAZADO','P04: no se guardó el lote porque alguna solicitud fue rechazada.');
+        for(Integer i=0;i<rows.size();i++)if(rows[i]==null||rows[i].correcto)rows[i]=respuesta('LOTE_RECHAZADO','No se guardó el lote porque alguna solicitud fue rechazada.');
         return rows;
     }
 
@@ -26,7 +26,7 @@ public with sharing class P04Garantia {
         List<Resultado> results=new List<Resultado>();
         if(solicitudes==null||solicitudes.isEmpty())return results;
         for(String ignored:solicitudes)results.add(null);
-        if(solicitudes.size()>200){for(Integer i=0;i<results.size();i++)results[i]=respuesta('LIMITE_LOTE','P04: máximo 200 solicitudes por operación.');return results;}
+        if(solicitudes.size()>200){for(Integer i=0;i<results.size();i++)results[i]=respuesta('LIMITE_LOTE','Máximo 200 solicitudes por operación.');return results;}
         Boolean admin=FeatureManagement.checkPermission('P04_Administrar');
         Boolean manager=FeatureManagement.checkPermission('P04_Gestionar');
         Boolean agent=FeatureManagement.checkPermission('P04_Usar');
@@ -37,7 +37,7 @@ public with sharing class P04Garantia {
         for(Integer i=0;i<solicitudes.size();i++){
             Id id;
             try{if(String.isBlank(solicitudes[i]))throw new EntradaException();id=(Id)solicitudes[i].trim();if(id.getSObjectType()!=Case.SObjectType)throw new EntradaException();}
-            catch(Exception e){results[i]=respuesta('ENTRADA_INVALIDA','P04: indique un identificador de caso válido.');bad=true;}
+            catch(Exception e){results[i]=respuesta('ENTRADA_INVALIDA','Indique un identificador de caso válido.');bad=true;}
             ordered.add(id);if(id!=null)ids.add(id);
         }
         if(bad)return abortar(results);
@@ -68,11 +68,11 @@ public with sharing class P04Garantia {
             Case c=cases.get(id);Asset a=c==null?null:assets.get(c.AssetId);
             if(c==null||c.RecordTypeId!=P04Integridad.CASO||!editable.contains(id)||(!admin&&!manager&&c.OwnerId!=UserInfo.getUserId())||
                 a==null||!accounts.containsKey(c.AccountId)||!contacts.containsKey(c.ContactId)||(a.ContactId!=null&&!contacts.containsKey(a.ContactId))){outcomes.put(id,denegada());bad=true;continue;}
-            if(c.IsClosed){outcomes.put(id,respuesta('CASO_CERRADO','P04: un caso cerrado conserva su evaluación.'));bad=true;continue;}
+            if(c.IsClosed){outcomes.put(id,respuesta('CASO_CERRADO','Un caso cerrado conserva su evaluación.'));bad=true;continue;}
             String error=errorDatos(c,a,accounts.get(c.AccountId),contacts.get(c.ContactId),contacts.get(a.ContactId));
             if(error!=null){outcomes.put(id,respuesta('DATOS_INVALIDOS',error));bad=true;continue;}
             Case patch=calcular(c,a,evaluatedAt);updates.put(id,patch);
-            Resultado r=respuesta('OK','P04: evaluación guardada.');r.correcto=true;r.cobertura=patch.P04_ResultadoGarantia__c;outcomes.put(id,r);
+            Resultado r=respuesta('OK','Evaluación guardada.');r.correcto=true;r.cobertura=patch.P04_ResultadoGarantia__c;outcomes.put(id,r);
         }
         for(Integer i=0;i<ordered.size();i++)results[i]=outcomes.get(ordered[i]);
         if(bad)return abortar(results);
@@ -81,7 +81,7 @@ public with sharing class P04Garantia {
             // Única escritura privilegiada: solo IDs autorizados y los siete campos calculados.
             Database.update(updates.values(),true,AccessLevel.SYSTEM_MODE);
         }catch(DmlException e){
-            for(Integer i=0;i<results.size();i++)results[i]=respuesta('GUARDADO_RECHAZADO','P04: no se guardó ninguna evaluación; revise los datos o reintente la operación.');
+            for(Integer i=0;i<results.size();i++)results[i]=respuesta('GUARDADO_RECHAZADO','No se guardó ninguna evaluación; revise los datos o reintente la operación.');
         }finally{escrituras.clear();}
         return results;
     }
@@ -102,11 +102,11 @@ public with sharing class P04Garantia {
     @TestVisible private static String errorDatos(Case c,Asset a,Account account,Contact contact,Contact productContact){
         if(c.AccountId==null||c.ContactId==null||c.AssetId==null||c.P04_FechaIncidencia__c==null||
             !account.P04_Posventa__c||a.RecordTypeId!=P04Integridad.PRODUCTO||a.Id!=c.AssetId||a.AccountId!=c.AccountId||
-            contact.AccountId!=c.AccountId||(a.ContactId!=null&&(productContact==null||productContact.AccountId!=a.AccountId)))return 'P04: relaciones o datos obligatorios incoherentes.';
+            contact.AccountId!=c.AccountId||(a.ContactId!=null&&(productContact==null||productContact.AccountId!=a.AccountId)))return 'Relaciones o datos obligatorios incoherentes.';
         Date day=c.P04_FechaIncidencia__c;
-        if(day>Date.today())return 'P04: la incidencia no puede ser futura.';
-        if(a.PurchaseDate!=null&&day<a.PurchaseDate)return 'P04: la incidencia no puede ser anterior a la compra.';
-        if(a.P04_InicioGarantia__c!=null&&a.P04_FinGarantia__c!=null&&a.P04_InicioGarantia__c>a.P04_FinGarantia__c)return 'P04: el intervalo de garantía está invertido.';
+        if(day>Date.today())return 'La incidencia no puede ser futura.';
+        if(a.PurchaseDate!=null&&day<a.PurchaseDate)return 'La incidencia no puede ser anterior a la compra.';
+        if(a.P04_InicioGarantia__c!=null&&a.P04_FinGarantia__c!=null&&a.P04_InicioGarantia__c>a.P04_FinGarantia__c)return 'El intervalo de garantía está invertido.';
         return null;
     }
     private static Case calcular(Case c,Asset a,Datetime evaluatedAt){

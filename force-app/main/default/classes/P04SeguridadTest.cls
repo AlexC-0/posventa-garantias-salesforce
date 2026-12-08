@@ -206,7 +206,7 @@ private class P04SeguridadTest {
         User u=usuario('p04sa');Asset a=producto('A');
         System.runAs(u){
             Case missing=nuevo(a,'P04 SEG inválido',u.Id);missing.ContactId=null;
-            Database.SaveResult result=Database.insert(missing,false,AccessLevel.USER_MODE);denegado(result);System.assert(result.getErrors()[0].getMessage().contains('P04:'));
+            Database.SaveResult result=Database.insert(missing,false,AccessLevel.USER_MODE);denegado(result);System.assert(result.getErrors()[0].getMessage().contains('cliente, contacto, producto, fecha de incidencia y asunto'));
             Case future=nuevo(a,'P04 SEG futuro',u.Id);future.P04_FechaIncidencia__c=Date.today().addDays(1);
             result=Database.insert(future,false,AccessLevel.USER_MODE);denegado(result);System.assert(result.getErrors()[0].getMessage().contains('incidencia no puede ser futura'));
         }
@@ -231,7 +231,7 @@ private class P04SeguridadTest {
     }
     @IsTest static void sinFuncionNoEscribeP04DesdeModoSistema(){
         User u=usuario('p04sn');Case c=caso('sin permisos');System.runAs(u){
-            Database.SaveResult r=Database.update(new Case(Id=c.Id,Subject='No'),false,AccessLevel.SYSTEM_MODE);denegado(r);System.assertEquals('P04: operación no autorizada.',r.getErrors()[0].getMessage());
+            Database.SaveResult r=Database.update(new Case(Id=c.Id,Subject='No'),false,AccessLevel.SYSTEM_MODE);denegado(r);System.assertEquals('Operación no autorizada.',r.getErrors()[0].getMessage());
         }
     }
     @IsTest static void agenteProcesaLote200EnModoUsuario(){

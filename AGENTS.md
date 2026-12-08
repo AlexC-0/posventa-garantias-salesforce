@@ -8,7 +8,7 @@ Documentar únicamente objetivos, configuración, funcionalidades, decisiones, c
 
 ## Estado y límites de V1
 
-V1 implementada y preparada para revisión final. Incluye modelo estándar, seguridad por función, evaluación explícita, cola y ciclo, consulta LWC e informe de pendientes. Evidencia final registrada: despliegue incremental de cuatro componentes, 106/106 Apex secuenciales y 23/23 Jest; recorrido ordinario hasta cierre, recuentos 5→6→5, histórico, revocación y restauración comprobados. Matriz de doce criterios en docs/ACEPTACION-V1.md.
+V1 implementada y preparada para revisión final. Incluye modelo estándar, seguridad por función, evaluación explícita, cola y ciclo, consulta LWC e informe de pendientes. Evidencia histórica del 18/11/2026: despliegue incremental de cuatro componentes, 106/106 Apex secuenciales y 23/23 Jest; recorrido ordinario hasta cierre, recuentos 5→6→5, histórico, revocación y restauración comprobados. Matriz de doce criterios en docs/ACEPTACION-V1.md. Las modificaciones locales posteriores no quedan acreditadas por esas ejecuciones.
 
 El informe incluye los tres estados abiertos, cola y personas, sin filtro temporal, agrupado por estado y propietario y con detalles antiguos primero. Carpeta propia compartida para consulta con responsables, permisos mínimos y acceso desde la aplicación. Metadatos sin IDs privados. Manifiesto completo convertido localmente; instalación desde cero no ejecutada. No ampliar el alcance ni iniciar nuevas fases automáticamente.
 
@@ -16,7 +16,9 @@ Conservar los ocho registros originales. La última comprobación registra diez 
 
 ## Protección de organizaciones y datos
 
-Utilizar exclusivamente la Developer Edition dedicada y autorizada de P04. No reutilizar automáticamente Playground, organización autenticada ni destino predeterminado. Antes de conectar, comprobar identidad del destino; el alias `p04-posventa-dev` por sí solo no la acredita. Comprobar que esté libre o corresponda a P04 antes de autenticar. Usar destino explícito en cada comando remoto. Creación, activación, contraseña y MFA exclusivamente mediante navegador oficial; nunca solicitar credenciales por chat ni exportar autenticaciones.
+Actualmente solo hay una Developer Edition compartida con otros proyectos. La organización dedicada descrita en la verificación del 18/11/2026 es contexto histórico; no acredita el destino actual. El mantenimiento editorial se ejecuta exclusivamente en local: sin conexión, autenticación, despliegues ni cambios remotos. No crear otra organización.
+
+Para un encargo remoto posterior, comprobar identidad de organización y administrador antes de operar; el alias `p04-posventa-dev` por sí solo no la acredita. No reutilizar automáticamente una organización autenticada ni un destino predeterminado. Usar destino explícito en cada comando remoto autorizado. CaseStatus, Admin y las reglas OWD/compartición afectan al entorno compartido: no aplicar el manifiesto completo ni sobrescribir configuraciones ajenas. Contraseña y MFA exclusivamente mediante navegador oficial; nunca solicitar credenciales por chat ni exportar autenticaciones.
 
 No acceder a Gmail mediante navegador, conectores ni otras herramientas. El acceso a Salesforce no incluye buzones, otras pestañas ni organizaciones ajenas. No enviar comunicaciones ni gestionar enlaces de recuperación fuera del flujo oficial del entorno correcto.
 

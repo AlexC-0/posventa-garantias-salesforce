@@ -6,7 +6,7 @@
     <columns><field>CREATED_DATE</field></columns>
     <columns><field>Case.P04_FechaIncidencia__c</field></columns>
     <columns><field>Case.P04_ResultadoGarantia__c</field></columns>
-    <description>Casos abiertos P04 de clientes del proyecto, en cola o asignados. Sin límite temporal. Resultado registrado vacío = Sin evaluar. No recalcula garantías. Antiguos primero dentro de cada grupo.</description>
+    <description>Casos de posventa abiertos de clientes habilitados, en cola o asignados. Sin límite temporal. Resultado registrado vacío = Sin evaluar. No recalcula garantías. Antiguos primero dentro de cada grupo.</description>
     <filter>
         <booleanFilter>1 AND 2 AND 3 AND 4</booleanFilter>
         <criteriaItems><column>RECORDTYPE</column><operator>equals</operator><value>Case.P04_Posventa</value></criteriaItems>
@@ -17,7 +17,7 @@
     <format>Summary</format>
     <groupingsDown><field>STATUS</field><sortOrder>Asc</sortOrder></groupingsDown>
     <groupingsDown><field>OWNER</field><sortOrder>Asc</sortOrder></groupingsDown>
-    <name>P04 Casos pendientes</name>
+    <name>Casos de posventa pendientes</name>
     <params><name>units</name><value>h</value></params>
     <reportType>CaseList</reportType>
     <scope>organization</scope>

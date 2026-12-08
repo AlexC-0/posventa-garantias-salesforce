@@ -62,10 +62,10 @@ private class P04ModeloTest {
     @IsTest static void obligatoriosCasoYProducto() {
         Asset a=producto('A');
         for (String campo : new List<String>{'AccountId','ContactId','AssetId','P04_FechaIncidencia__c','Subject'}) {
-            Case c=caso(a); c.put(campo,null); rechazo(Database.insert(c, false, AccessLevel.SYSTEM_MODE),'P04:');
+            Case c=caso(a); c.put(campo,null); rechazo(Database.insert(c, false, AccessLevel.SYSTEM_MODE),'cliente');
         }
         Asset sinCliente=new Asset(Name='Sin cliente',RecordTypeId=P04Integridad.PRODUCTO,ContactId=a.ContactId);
-        rechazo(Database.insert(sinCliente, false, AccessLevel.SYSTEM_MODE),'P04:');
+        rechazo(Database.insert(sinCliente, false, AccessLevel.SYSTEM_MODE),'cliente');
     }
     @IsTest static void contactoAjenoEnProducto() {
         Asset a=producto('A'), b=producto('B'); a.ContactId=b.ContactId;
@@ -172,7 +172,7 @@ private class P04ModeloTest {
         Asset a=producto('A'); Case c=caso(a); insert as system c;
         for(SObject padre:new List<SObject>{new Account(Id=a.AccountId),new Contact(Id=a.ContactId),new Asset(Id=a.Id)}) {
             Database.DeleteResult r=Database.delete(padre, false, AccessLevel.SYSTEM_MODE); System.assertEquals(false,r.isSuccess());
-            System.assert(r.getErrors()[0].getMessage().contains('P04:'),r.getErrors()[0].getMessage());
+            System.assert(r.getErrors()[0].getMessage().contains('posventa'),r.getErrors()[0].getMessage());
         }
         delete as system c; delete as system a; delete as system new Contact(Id=a.ContactId); delete as system new Account(Id=a.AccountId);
         System.assertEquals(0,[SELECT COUNT() FROM Account WHERE Id=:a.AccountId WITH SYSTEM_MODE]);
